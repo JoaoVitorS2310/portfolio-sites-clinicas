@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+    <defs>
+      <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset="0.45" stop-color="#F4FAFD"/>
+        <stop offset="1" stop-color="#C9DEEC"/>
+      </linearGradient>
+      <linearGradient id="enamelSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCEBF6"/>
+        <stop offset="1" stop-color="#AFCBDC"/>
+      </linearGradient>
+      <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4FF9B"/>
+        <stop offset="1" stop-color="#C9DB42"/>
+      </linearGradient>
+      <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8FBBE7"/>
+        <stop offset="1" stop-color="#2F6DB8"/>
+      </linearGradient>
+      <radialGradient id="floorShadow">
+        <stop offset="0" stop-color="#14201F" stop-opacity="0.28"/>
+        <stop offset="1" stop-color="#14201F" stop-opacity="0"/>
+      </radialGradient>
+
+    </defs>
+    <ellipse cx="352" cy="548" rx="230" ry="42" fill="url(#floorShadow)"/>
+    </svg>

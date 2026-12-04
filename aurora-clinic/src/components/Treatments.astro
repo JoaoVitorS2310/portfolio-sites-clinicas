@@ -1,0 +1,38 @@
+---
+import { site, waLink } from "../utils";
+const { treatments } = site;
+---
+
+<section class="treatments section" id="tratamentos" aria-labelledby="treatments-title" data-section="treatments">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{treatments.eyebrow}</span>
+      <h2 class="section-title" id="treatments-title">{treatments.title}</h2>
+      <p class="section-lead">{treatments.description}</p>
+    </div>
+
+    <div class="treat-stack" data-treat-stack>
+      {treatments.items.map((item, i) => (
+        <article class="treat-card" data-treat-card style={`z-index:${i + 1}`}>
+          <div>
+            <span class="treat-index">{item.number} / {String(treatments.items.length).padStart(2, "0")}</span>
+            <h3 class="treat-name">{item.name}</h3>
+            <p class="treat-text">{item.text}</p>
+            <a
+              class="treat-link"
+              href={waLink(`Olá! Tenho interesse em ${item.name} na ${site.clinic.name}. Podem me ajudar a agendar?`)}
+              data-track="whatsapp_click"
+              data-cursor
+            >
+              Agendar este tratamento
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="treat-visual">
+            <img src={item.object} alt={item.alt} width="300" height="300" loading="lazy" decoding="async" />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

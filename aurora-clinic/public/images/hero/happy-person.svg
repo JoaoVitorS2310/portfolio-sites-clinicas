@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360">
+    <defs>
+      <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset="0.45" stop-color="#F4FAFD"/>
+        <stop offset="1" stop-color="#C9DEEC"/>
+      </linearGradient>
+      <linearGradient id="enamelSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCEBF6"/>
+        <stop offset="1" stop-color="#AFCBDC"/>
+      </linearGradient>
+      <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4FF9B"/>
+        <stop offset="1" stop-color="#C9DB42"/>
+      </linearGradient>
+      <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8FBBE7"/>
+        <stop offset="1" stop-color="#2F6DB8"/>
+      </linearGradient>
+      <radialGradient id="floorShadow">
+        <stop offset="0" stop-color="#14201F" stop-opacity="0.28"/>
+        <stop offset="1" stop-color="#14201F" stop-opacity="0"/>
+      </radialGradient>
+
+    </defs>
+    <ellipse cx="150" cy="346" rx="118" ry="12" fill="#14201F" opacity=".12"/>
+    <path d="M46 360 C48 286 82 250 150 250 C218 250 252 286 254 360 Z" fill="#F7F4EF"/>
+    <path d="M118 250h64v34c0 20-64 20-64 0z" fill="#E8B792"/>
+    <path d="M150 252c-34 0-58-26-58-64V148h116v40c0 38-24 64-58 64z" fill="#E8B792"/>
+    <path d="M92 174 C78 120 104 74 150 74 C196 74 222 120 208 174 C202 148 186 136 150 136 C114 136 98 148 92 174 Z" fill="#2C3E4C"/>
+    <path d="M92 130 C86 84 118 58 152 58 C188 58 216 86 210 132 C200 104 180 92 150 92 C120 92 102 104 92 130 Z" fill="#354A5A"/>
+    <ellipse cx="126" cy="172" rx="4" ry="5" fill="#14201F"/>
+    <ellipse cx="174" cy="172" rx="4" ry="5" fill="#14201F"/>
+    <path d="M120 164q6-4 12 0 M168 164q6-4 12 0" stroke="#354A5A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M128 196 Q150 220 172 196 Q170 224 150 226 Q130 224 128 196 Z" fill="#8E3B45"/>
+    <path d="M134 199 Q150 210 166 199 L164 208 Q150 216 136 208 Z" fill="#FFFFFF"/>
+    <path d="M102 186q-8 6-4 16 M198 186q8 6 4 16" stroke="#C98F6B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g transform="translate(228 206) rotate(-18)">
+      <rect x="0" y="0" width="26" height="58" rx="12" fill="#E8B792"/>
+      <path d="M2 4c14-10 24-4 24 4l-8 10-8-6z" fill="#E8B792"/>
+    </g>
+    <path d="M56 300 Q44 250 70 226" stroke="#F7F4EF" stroke-width="18" fill="none" stroke-linecap="round"/>
+    </svg>

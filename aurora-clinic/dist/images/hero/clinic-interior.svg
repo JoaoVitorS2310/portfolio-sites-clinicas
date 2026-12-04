@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+    <defs>
+      <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset="0.45" stop-color="#F4FAFD"/>
+        <stop offset="1" stop-color="#C9DEEC"/>
+      </linearGradient>
+      <linearGradient id="enamelSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCEBF6"/>
+        <stop offset="1" stop-color="#AFCBDC"/>
+      </linearGradient>
+      <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4FF9B"/>
+        <stop offset="1" stop-color="#C9DB42"/>
+      </linearGradient>
+      <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8FBBE7"/>
+        <stop offset="1" stop-color="#2F6DB8"/>
+      </linearGradient>
+      <radialGradient id="floorShadow">
+        <stop offset="0" stop-color="#14201F" stop-opacity="0.28"/>
+        <stop offset="1" stop-color="#14201F" stop-opacity="0"/>
+      </radialGradient>
+
+    </defs>
+    <rect width="1200" height="800" fill="#F7F4EF"/>
+    <rect y="600" width="1200" height="200" fill="#E6DED2"/>
+    <path d="M120 600V230a160 160 0 0 1 320 0v370z" fill="#D7E9F4"/>
+    <path d="M140 600V240a140 140 0 0 1 280 0v360z" fill="#EAF5FC"/>
+    <path d="M280 100v500 M140 320h280" stroke="#FFFFFF" stroke-width="8" opacity=".8"/>
+    <circle cx="340" cy="210" r="54" fill="#FFFFFF" opacity=".55"/>
+    <rect x="560" y="130" width="560" height="470" rx="24" fill="#EDE7DD"/>
+    <rect x="600" y="170" width="480" height="390" rx="16" fill="#F7F4EF"/>
+    <path d="M630 520q90-180 200-180t180 180z" fill="#0E3B3A" opacity=".12"/>
+    <g transform="translate(690 340)">
+      <rect x="0" y="80" width="220" height="60" rx="24" fill="#0E3B3A"/>
+      <rect x="20" y="20" width="180" height="80" rx="28" fill="#1C5C58"/>
+      <rect x="180" y="-30" width="20" height="120" rx="10" fill="#9FBFD4"/>
+      <circle cx="190" cy="-40" r="34" fill="#DCEBFA"/>
+      <rect x="30" y="140" width="16" height="70" rx="8" fill="#9FBFD4"/>
+      <rect x="170" y="140" width="16" height="70" rx="8" fill="#9FBFD4"/>
+    </g>
+    <g transform="translate(1080 500)">
+      <path d="M0 100V20 M0 60c-40-10-50-50-40-70 34 0 50 30 40 70 M0 70c40-16 48-54 36-74-32 2-48 34-36 74" stroke="#0E3B3A" stroke-width="6" fill="#8FB9A6"/>
+      <path d="M-40 100H40L24 160H-24z" fill="#6BA3DC" opacity=".6"/>
+    </g>
+    <ellipse cx="560" cy="640" rx="300" ry="26" fill="#14201F" opacity=".07"/>
+    </svg>

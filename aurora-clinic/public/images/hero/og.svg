@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+    <defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BFE9DF"/><stop offset="1" stop-color="#D8CAF2"/></linearGradient></defs>
+    <rect width="1200" height="630" fill="url(#og)"/>
+    <rect x="34" y="34" width="1132" height="562" rx="48" fill="#FFFFFF"/>
+    <text x="96" y="250" font-family="Inter, sans-serif" font-size="104" font-weight="300" letter-spacing="-6" fill="#14201F">Clínica Aurora</text>
+    <text x="96" y="330" font-family="Inter, sans-serif" font-size="38" fill="#2F6DB8">Odontologia em Goiânia · agende pelo WhatsApp</text>
+    <circle cx="1040" cy="470" r="78" fill="#E6F55A"/>
+    </svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs>
+      <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset="0.45" stop-color="#F4FAFD"/>
+        <stop offset="1" stop-color="#C9DEEC"/>
+      </linearGradient>
+      <linearGradient id="enamelSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCEBF6"/>
+        <stop offset="1" stop-color="#AFCBDC"/>
+      </linearGradient>
+      <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4FF9B"/>
+        <stop offset="1" stop-color="#C9DB42"/>
+      </linearGradient>
+      <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8FBBE7"/>
+        <stop offset="1" stop-color="#2F6DB8"/>
+      </linearGradient>
+      <radialGradient id="floorShadow">
+        <stop offset="0" stop-color="#14201F" stop-opacity="0.28"/>
+        <stop offset="1" stop-color="#14201F" stop-opacity="0"/>
+      </radialGradient>
+
+    </defs>
+    <ellipse cx="150" cy="262" rx="72" ry="12" fill="#14201F" opacity=".1"/>
+    <path d="M98 92c0-28 22-44 52-44s52 16 52 44l-10 92c-4 24-18 36-42 36s-38-12-42-36z" fill="url(#enamel)"/>
+    <path d="M110 104c12 8 26 12 40 12s28-4 40-12" stroke="#B7D2E4" stroke-width="4" fill="none"/>
+    <path d="M118 132l30 26 24-34" stroke="#2F6DB8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="228" cy="80" r="30" fill="#E6F55A"/>
+    <path d="M228 64v32 M212 80h32" stroke="#14201F" stroke-width="7" stroke-linecap="round"/>
+    </svg>

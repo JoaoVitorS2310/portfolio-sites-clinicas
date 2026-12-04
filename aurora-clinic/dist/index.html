@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="bold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Aurora | Odontologia em Goiânia</title>
+<meta name="description" content="Odontologia em Goiânia com acolhimento de verdade. Agende sua consulta pelo WhatsApp.">
+<link rel="canonical" href="https://aurora.example/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:title" content="Clínica Aurora | Odontologia em Goiânia">
+<meta property="og:description" content="Odontologia em Goiânia com acolhimento de verdade. Agende sua consulta pelo WhatsApp."><meta property="og:image" content="images/hero/og.svg">
+<meta name="theme-color" content="#2F6DB8">
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dentist", "name": "Clínica Aurora", "address": {"@type": "PostalAddress", "streetAddress": "Av. Exemplo, 1000 — Setor Bueno", "addressLocality": "Goiânia", "addressRegion": "GO"}, "telephone": "(62) 99999-0000", "url": "https://aurora.example/"}</script>
+<style>
+
+/* ------------------------------------------------------------------
+   Design tokens. Two themes, same markup.
+   To rebrand: edit only content.json ("tokens" overrides) or this file.
+-------------------------------------------------------------------*/
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --micro: 200ms;
+  --reveal: 760ms;
+  --section-transition: 1100ms;
+  --radius: 20px;
+  --container-radius: 20px;
+  --outer-margin: 0px;
+  --section-gap: 120px;
+  --grid-gap: 24px;
+  --max-width: 1320px;
+}
+
+/* Theme A — Calmo ---------------------------------------------------*/
+:root[data-theme="calm"] {
+  --bg: #f7f4ef;
+  --ink: #14201f;
+  --muted: #5c6b68;
+  --primary: #0e3b3a;
+  --primary-strong: #0a2e2d;
+  --cta: #e4795b;
+  --cta-ink: #1b100c;
+  --surface: #ede7dd;
+  --card: #ffffff;
+  --line: #d9d1c5;
+  --accent: #0e3b3a;
+  --lime: #e4795b;
+  --blue: #0e3b3a;
+  --num: #0e3b3a;
+  --num-text: #0e3b3a;
+  --outer: #f7f4ef;
+  --on-primary: #ffffff;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter Tight Variable", Inter, system-ui, sans-serif;
+  --font-weight-display: 400;
+  --display-tracking: -0.02em;
+  --display-leading: 1.02;
+  --hero-size: clamp(3rem, 6.6vw, 6.5rem);
+  --container-radius: 20px;
+  --card-radius: 20px;
+  --shadow: 0 30px 70px -40px rgba(20, 32, 31, 0.32);
+  --shadow-soft: 0 12px 30px -20px rgba(20, 32, 31, 0.25);
+}
+
+/* Theme B — Bold -----------------------------------------------------*/
+:root[data-theme="bold"] {
+  --bg: #ffffff;
+  --ink: #14201f;
+  --muted: #4d6072;
+  --primary: #2f6db8; /* AA com texto branco: 5.25:1 */
+  --primary-strong: #20558f;
+  --cta: #e6f55a;
+  --cta-ink: #14201f;
+  --surface: #eaf3fc;
+  --card: #ffffff;
+  --line: #d6e6f4;
+  --accent: #6ba3dc;
+  --lime: #e6f55a;
+  --blue: #6ba3dc;
+  --num: #2f7fd1;
+  --num-text: #2f6db8; /* AA para texto pequeno (5,25:1) */
+  --outer: linear-gradient(155deg, #bfe9df 0%, #d9ecf5 45%, #d8caf2 100%);
+  --on-primary: #ffffff;
+  --font-display: "Inter Tight Variable", Inter, system-ui, sans-serif;
+  --font-body: "Inter Tight Variable", Inter, system-ui, sans-serif;
+  --font-weight-display: 300;
+  --display-tracking: -0.065em;
+  --display-leading: 0.9;
+  --hero-size: clamp(4.2rem, 9vw, 8.5rem);
+  --container-radius: 48px;
+  --card-radius: 28px;
+  --shadow: 0 40px 90px -45px rgba(31, 85, 143, 0.35);
+  --shadow-soft: 0 14px 34px -24px rgba(31, 85, 143, 0.35);
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --micro: 1ms;
+    --reveal: 320ms;
+    --section-transition: 320ms;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base / reset / shared primitives
+-------------------------------------------------------------------*/
+@font-face {
+  font-family: "Inter Tight Variable";
+  src: url("/fonts/inter-tight-latin.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--outer);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  letter-spacing: var(--display-tracking);
+  line-height: var(--display-leading);
+}
+::selection {
+  background: var(--lime);
+  color: #14201f;
+}
+:focus-visible {
+  outline: 3px solid var(--num);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shell ------------------------------------------------------------*/
+.site-shell {
+  max-width: var(--max-width);
+  margin: var(--outer-margin) auto;
+  background: var(--bg);
+  border-radius: var(--container-radius);
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+}
+:root[data-theme="bold"] .site-shell {
+  margin: 24px;
+  box-shadow: var(--shadow);
+}
+:root[data-theme="calm"] .site-shell {
+  margin: 0;
+}
+
+.wrap {
+  width: min(100% - 48px, 1180px);
+  margin-inline: auto;
+}
+@media (max-width: 600px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+section {
+  position: relative;
+}
+.section {
+  padding-block: var(--section-gap);
+}
+@media (max-width: 700px) {
+  :root {
+    --section-gap: 92px;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--num-text);
+  margin-bottom: 18px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  max-width: 18ch;
+}
+.section-lead {
+  color: var(--muted);
+  max-width: 52ch;
+  font-size: 1.02rem;
+  margin-top: 18px;
+}
+.section-head {
+  margin-bottom: 64px;
+}
+
+/* Buttons ----------------------------------------------------------*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: transform var(--micro) var(--ease), box-shadow var(--micro) var(--ease),
+    background-color var(--micro) var(--ease);
+  will-change: transform;
+  touch-action: manipulation;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  background: var(--primary-strong);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn--cta {
+  background: var(--cta);
+  color: var(--cta-ink);
+  box-shadow: 0 10px 26px -14px rgba(20, 32, 31, 0.5);
+}
+.btn--cta:hover {
+  background: var(--cta);
+  box-shadow: 0 18px 34px -16px rgba(20, 32, 31, 0.45);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn--ghost:hover {
+  background: var(--surface);
+}
+.btn__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.btn--lg {
+  min-height: 62px;
+  padding-inline: 34px;
+  font-size: 1.05rem;
+}
+
+/* Demo banner ------------------------------------------------------*/
+.demo-banner {
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.78rem;
+  text-align: center;
+  padding: 8px 16px;
+  letter-spacing: 0.01em;
+}
+:root[data-theme="bold"] .demo-banner {
+  border-radius: 48px 48px 0 0;
+}
+
+/* Reveal defaults: hidden ONLY when JS is alive --------------------*/
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+.js [data-reveal-left] {
+  opacity: 0;
+  transform: translate3d(-28px, 0, 0);
+}
+.js [data-reveal-scale] {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal],
+  .js [data-reveal-left],
+  .js [data-reveal-scale] {
+    opacity: 1;
+    transform: none;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   11 sections — layout only. Motion lives in motion.css.
+-------------------------------------------------------------------*/
+
+/* 1. Header --------------------------------------------------------*/
+.site-header {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px clamp(20px, 4vw, 54px);
+  transition: transform 420ms var(--ease), background-color 320ms var(--ease),
+    box-shadow 320ms var(--ease), backdrop-filter 320ms var(--ease);
+  will-change: transform;
+}
+.site-header.is-hidden {
+  transform: translate3d(0, -110%, 0);
+}
+.site-header.is-scrolled {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--line);
+}
+:root[data-theme="bold"] .site-header.is-scrolled {
+  top: 12px;
+  margin-inline: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: 1.12rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.logo svg {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 34px);
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.nav a {
+  position: relative;
+  padding-block: 8px;
+  transition: color var(--micro) var(--ease);
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease);
+}
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.nav a:hover {
+  color: var(--ink);
+}
+.header-cta {
+  min-height: 44px;
+  padding-inline: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.header-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cta);
+  color: var(--cta-ink);
+  flex: none;
+}
+.header-arrow svg {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+  .header-cta {
+    padding-inline: 16px;
+  }
+}
+
+/* 2. Hero ----------------------------------------------------------*/
+.hero {
+  padding-top: 42px;
+  padding-bottom: 90px;
+  overflow: hidden;
+}
+.hero .wrap {
+  width: min(100% - 72px, 1230px);
+}
+.hero-grid {
+  align-items: center;
+  min-height: 620px;
+}
+.hero-copy {
+  grid-column: 1 / span 7;
+  position: relative;
+  z-index: 6;
+}
+.hero-scene {
+  grid-column: 6 / span 7;
+  position: relative;
+  min-height: 620px;
+  z-index: 2;
+}
+.hero-eyebrow {
+  margin-bottom: 22px;
+}
+.hero-title {
+  font-size: var(--hero-size);
+  margin-bottom: 26px;
+  text-wrap: balance;
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.05em;
+}
+.hero-line {
+  display: block;
+  white-space: nowrap;
+  will-change: transform;
+}
+.hero-line--accent {
+  color: var(--num);
+}
+:root[data-theme="calm"] .hero-line--accent {
+  font-style: italic;
+  color: var(--primary);
+}
+.hero-sub {
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  color: var(--muted);
+  max-width: 42ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px;
+  margin-top: 38px;
+}
+.social-proof {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatars {
+  display: flex;
+  align-items: center;
+}
+.avatars img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg);
+  background: var(--surface);
+  margin-left: -14px;
+}
+.avatars img:first-child {
+  margin-left: 0;
+}
+.badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+  max-width: 110px;
+}
+.scene-inner {
+  position: absolute;
+  inset: -6% -10% -6% -4%;
+}
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform;
+}
+.layer-shadow {
+  z-index: 1;
+}
+.layer-scaffold {
+  z-index: 2;
+}
+.layer-tooth {
+  z-index: 3;
+  filter: drop-shadow(0 34px 34px rgba(20, 32, 31, 0.16));
+}
+.layer-worker {
+  z-index: 5;
+}
+.layer-tools {
+  z-index: 6;
+}
+.layer-particles {
+  z-index: 7;
+}
+.stat-blob {
+  position: absolute;
+  left: 2%;
+  bottom: 5%;
+  width: 188px;
+  height: 188px;
+  z-index: 8;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  transform-origin: center;
+  will-change: transform;
+}
+.stat-blob > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--cta);
+  color: var(--cta);
+}
+.stat-content {
+  position: relative;
+  z-index: 1;
+  padding-inline: 24px;
+}
+.stat-number {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--cta-ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cta-ink);
+}
+.seal {
+  position: absolute;
+  right: -3%;
+  top: 4%;
+  width: 148px;
+  height: 148px;
+  z-index: 9;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  will-change: transform;
+}
+.seal-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: seal-spin 20s linear infinite;
+  will-change: transform;
+}
+.seal-ring text {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: currentColor;
+}
+.seal-arrow {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #14201f;
+  transition: transform var(--micro) var(--ease);
+}
+.seal:hover .seal-arrow {
+  transform: scale(1.1) rotate(-12deg);
+}
+.seal-arrow svg {
+  width: 22px;
+  height: 22px;
+}
+.happy-person {
+  position: absolute;
+  left: 10%;
+  bottom: -18%;
+  width: clamp(180px, 19vw, 270px);
+  z-index: 7;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero-calm-media {
+  position: absolute;
+  inset: 0 0 0 8%;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--surface);
+  clip-path: none;
+}
+.js .hero-calm-media {
+  clip-path: inset(0 0 100% 0);
+}
+.hero-calm-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-calm-caption {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  background: var(--card);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .hero-grid {
+    min-height: 0;
+  }
+  .hero-copy {
+    grid-column: 1 / -1;
+  }
+  .hero-scene {
+    grid-column: 1 / -1;
+    min-height: 440px;
+  }
+  .scene-inner {
+    inset: -8% -2%;
+  }
+  .seal {
+    right: 0;
+    top: -2%;
+  }
+  .stat-blob {
+    left: 0;
+    bottom: -4%;
+  }
+  .happy-person {
+    left: 4%;
+    bottom: -12%;
+  }
+}
+@media (max-width: 600px) {
+  .hero .wrap {
+    width: calc(100% - 36px);
+  }
+  .hero-title {
+    font-size: clamp(2.9rem, 13vw, 4.6rem);
+  }
+  .hero-scene {
+    min-height: 340px;
+  }
+  .scene-inner {
+    inset: -4% -8%;
+    width: 116%;
+  }
+  .seal {
+    width: 104px;
+    height: 104px;
+    right: -6px;
+    top: -22px;
+  }
+  .seal-ring text {
+    font-size: 14px;
+  }
+  .stat-blob,
+  .happy-person {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: inline-block;
+    vertical-align: bottom;
+  }
+  .stat-blob {
+    width: 140px;
+    height: 140px;
+    margin: 24px 12px 0 0;
+  }
+  .stat-number {
+    font-size: 2.6rem;
+  }
+  .happy-person {
+    width: 170px;
+    margin-top: 24px;
+  }
+  .hero-fold-extra {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+}
+
+/* 3. Trust marquee -------------------------------------------------*/
+.trust {
+  padding-block: 0 var(--section-gap);
+}
+.trust-band {
+  background: var(--surface);
+  border-radius: 999px;
+  overflow: hidden;
+  padding-block: 18px;
+  border: 1px solid var(--line);
+}
+.trust-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+.trust-band:hover .trust-track,
+.trust-band:focus-within .trust-track {
+  animation-play-state: paused;
+}
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline: 22px;
+  font-size: 0.92rem;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.trust-item::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.trust-band__label {
+  padding-inline: 26px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* 4. Treatments ----------------------------------------------------*/
+.treatments {
+  background: var(--surface);
+  border-radius: var(--container-radius);
+  margin-inline: clamp(12px, 2.4vw, 28px);
+  padding-block: var(--section-gap);
+}
+.treat-stack {
+  position: relative;
+}
+.treat-card {
+  position: sticky;
+  top: 96px;
+  min-height: 430px;
+  margin-bottom: 36px;
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: var(--card-radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+.treat-index {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--num-text);
+}
+.treat-name {
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  margin: 14px 0 16px;
+}
+.treat-text {
+  color: var(--muted);
+  max-width: 44ch;
+  font-size: 1.02rem;
+}
+.treat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  font-weight: 650;
+  font-size: 0.94rem;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+.treat-visual {
+  justify-self: center;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blue) 12%, var(--card));
+}
+.treat-visual img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .treat-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 18px;
+  }
+  .treat-visual {
+    grid-row: 1;
+    justify-self: start;
+    width: 130px;
+  }
+}
+
+/* 5. Before / after ------------------------------------------------*/
+.ba-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  touch-action: pan-y;
+  user-select: none;
+  --pos: 50%;
+}
+.ba-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ba-after {
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.ba-tag {
+  position: absolute;
+  z-index: 3;
+  bottom: 20px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #14201f;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.ba-tag--before {
+  left: 20px;
+}
+.ba-tag--after {
+  right: 20px;
+}
+.ba-line {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 3px;
+  background: #fff;
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.3);
+}
+.ba-handle {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: var(--pos);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  color: #14201f;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
+}
+.ba-handle svg {
+  width: 26px;
+  height: 26px;
+}
+.ba-range {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.ba-range:focus-visible {
+  opacity: 0.001;
+  outline: 3px solid var(--num);
+  outline-offset: -4px;
+}
+.ba-note {
+  margin-top: 16px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* 6. First visit ---------------------------------------------------*/
+.first-visit {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: var(--container-radius);
+  margin-inline: clamp(12px, 2.4vw, 28px);
+  padding-block: var(--section-gap);
+  overflow: hidden;
+}
+.first-visit .eyebrow {
+  color: var(--on-primary);
+}
+.first-visit .section-lead {
+  color: var(--on-primary);
+}
+.fv-stage {
+  position: relative;
+  min-height: 460px;
+  margin-top: 56px;
+}
+.fv-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+  padding-block: 28px;
+  opacity: 1;
+}
+.js .fv-item {
+  position: absolute;
+  inset: 0;
+  padding-block: 0;
+  opacity: 0;
+}
+.js .fv-item:first-child {
+  opacity: 1;
+}
+.fv-number {
+  font-size: clamp(7rem, 19vw, 17rem);
+  line-height: 0.75;
+  font-weight: 300;
+  color: var(--lime);
+  letter-spacing: -0.08em;
+}
+.fv-copy h3 {
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  margin-bottom: 18px;
+}
+.fv-copy p {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  max-width: 40ch;
+  color: var(--on-primary);
+}
+.fv-progress {
+  display: flex;
+  gap: 10px;
+  margin-top: 40px;
+}
+.fv-progress span {
+  width: 44px;
+  height: 3px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--on-primary) 30%, transparent);
+  transition: background-color var(--micro) var(--ease);
+}
+.fv-progress span.is-active {
+  background: var(--lime);
+}
+@media (max-width: 800px) {
+  .fv-stage {
+    min-height: 0;
+  }
+  .fv-item {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-block: 38px;
+    border-bottom: 1px solid color-mix(in srgb, var(--on-primary) 22%, transparent);
+    opacity: 1;
+  }
+  .fv-number {
+    font-size: 6rem;
+  }
+  .fv-progress {
+    display: none;
+  }
+}
+
+/* 7. Team ----------------------------------------------------------*/
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.team-card {
+  min-width: 0;
+}
+.team-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: var(--surface);
+  position: relative;
+}
+.team-photo img {
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+  will-change: transform;
+}
+.team-name {
+  font-size: 1.4rem;
+  margin-top: 20px;
+}
+.team-role {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.team-cro {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--num-text);
+}
+@media (max-width: 760px) {
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .team-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 50%;
+  }
+}
+@media (max-width: 480px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-card:last-child {
+    max-width: none;
+  }
+}
+
+/* 8. Testimonials --------------------------------------------------*/
+.ts-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.ts-controls {
+  display: flex;
+  gap: 10px;
+}
+.ts-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  transition: transform var(--micro) var(--ease), background-color var(--micro) var(--ease);
+}
+.ts-arrow:hover {
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+.ts-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+.ts-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  padding: 8px 0 18px;
+  cursor: grab;
+}
+.ts-track::-webkit-scrollbar {
+  display: none;
+}
+.ts-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+.ts-card {
+  flex: 0 0 min(420px, 84vw);
+  scroll-snap-align: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  padding: clamp(26px, 3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+}
+.ts-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.ts-person {
+  margin-top: 32px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.ts-detail {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.ts-note {
+  margin-top: 18px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* 9. Location ------------------------------------------------------*/
+.location {
+  background: var(--surface);
+  border-radius: var(--container-radius);
+  margin-inline: clamp(12px, 2.4vw, 28px);
+  padding-block: var(--section-gap);
+}
+.loc-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+.map {
+  position: relative;
+  aspect-ratio: 1.25;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--blue) 14%, var(--card));
+  box-shadow: var(--shadow-soft);
+}
+.map svg {
+  width: 100%;
+  height: 100%;
+}
+.map-pin {
+  position: absolute;
+  left: 52%;
+  top: 46%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50% 50% 50% 0;
+  transform: translate(-50%, -100%) rotate(-45deg);
+  background: var(--cta);
+  color: var(--cta-ink);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 26px -12px rgba(20, 32, 31, 0.5);
+}
+.map-pin svg {
+  width: 24px;
+  height: 24px;
+  transform: rotate(45deg);
+}
+.loc-address {
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  line-height: 1.25;
+  max-width: 22ch;
+  margin: 10px 0 26px;
+}
+.loc-hours {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 18px;
+}
+.loc-hour-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 8px;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.loc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.loc-status::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.loc-status.is-open::before {
+  background: #2f9e6e;
+  box-shadow: 0 0 0 5px color-mix(in srgb, #2f9e6e 20%, transparent);
+}
+@media (max-width: 800px) {
+  .loc-grid {
+    grid-template-columns: 1fr;
+  }
+  .map {
+    order: 2;
+  }
+}
+
+/* 10. Final CTA ----------------------------------------------------*/
+.final-cta {
+  margin: var(--section-gap) clamp(12px, 2.4vw, 28px) 0;
+  padding: clamp(70px, 10vw, 130px) clamp(24px, 5vw, 70px);
+  border-radius: var(--container-radius);
+  background: var(--primary);
+  color: var(--on-primary);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transform-origin: center bottom;
+}
+.final-cta .eyebrow {
+  color: var(--on-primary);
+}
+.final-title {
+  font-size: clamp(2.8rem, 8vw, 7.4rem);
+  line-height: 0.94;
+  max-width: 16ch;
+  margin-inline: auto;
+}
+.final-text {
+  margin: 22px auto 34px;
+  max-width: 48ch;
+  color: var(--on-primary);
+}
+.final-seal {
+  position: absolute;
+  right: 4%;
+  top: 10%;
+  width: 126px;
+  height: 126px;
+  color: var(--on-primary);
+}
+:root[data-theme="calm"] .final-seal {
+  display: none;
+}
+.final-form {
+  margin: 42px auto 0;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  text-align: left;
+}
+.final-form label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--on-primary);
+}
+.final-form input,
+.final-form select {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--on-primary) 50%, transparent);
+  background: var(--primary-strong);
+  color: var(--on-primary);
+  padding: 0 14px;
+}
+.final-form input::placeholder {
+  color: color-mix(in srgb, var(--on-primary) 85%, transparent);
+}
+.final-form select option {
+  color: #14201f;
+}
+.final-form .btn {
+  min-height: 52px;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .final-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .final-form .btn {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .final-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 11. Footer -------------------------------------------------------*/
+.footer {
+  padding-block: 54px 34px;
+}
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 28px;
+  align-items: flex-start;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+.footer-links {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 24px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+   Motion primitives. Only transform + opacity are animated.
+-------------------------------------------------------------------*/
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes particle-rise {
+  0% {
+    transform: translate3d(var(--px, 0), 18px, 0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(var(--px, 0) + var(--drift, 8px)), -74px, 0) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes tool-jitter {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+.particle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size, 8px);
+  height: var(--size, 8px);
+  border-radius: 50%;
+  background: var(--particle-color, var(--lime));
+  opacity: 0;
+  animation: particle-rise var(--dur, 6s) ease-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+.particle--square {
+  border-radius: 2px;
+  transform: rotate(18deg);
+}
+.tools-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: tool-jitter 3.4s var(--ease-in-out) infinite;
+  transform-origin: 62% 62%;
+}
+.tooth-img {
+  animation: breathe 4s var(--ease-in-out) infinite;
+  transform-origin: 50% 60%;
+}
+
+/* Magnetic + cursor helpers use CSS variables set from JS ----------*/
+[data-magnetic] {
+  will-change: transform;
+}
+
+/* Estado inicial apenas com JS: sem JS tudo aparece normalmente */
+.js [data-hero-line] {
+  transform: translate3d(0, 110%, 0);
+}
+.js [data-hero="eyebrow"],
+.js [data-hero="sub"],
+.js [data-hero="actions"],
+.js [data-layer],
+.js [data-blob],
+.js [data-happy],
+.js [data-seal] {
+  opacity: 0;
+}
+.js .seal-ring {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-hero-line],
+  .js [data-hero="eyebrow"],
+  .js [data-hero="sub"],
+  .js [data-hero="actions"],
+  .js [data-layer],
+  .js [data-blob],
+  .js [data-happy],
+  .js [data-seal] {
+    transform: none;
+    opacity: 1;
+  }
+  .js .seal-ring {
+    animation: none;
+  }
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  --x: -100px;
+  --y: -100px;
+  --s: 1;
+  z-index: 200;
+  pointer-events: none;
+  transform: translate3d(var(--x), var(--y), 0);
+  will-change: transform;
+}
+.cursor__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translate(-50%, -50%) scale(var(--s));
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+:root[data-theme="calm"] .cursor__dot {
+  background: var(--cta);
+}
+.cursor.is-large .cursor__dot {
+  --s: 3.1;
+}
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+.floating-wa {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 90;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #14201f;
+  box-shadow: 0 16px 34px -14px rgba(20, 32, 31, 0.55);
+  transform: translate3d(0, 150%, 0);
+  transition: transform 520ms var(--ease), box-shadow var(--micro) var(--ease);
+}
+:root[data-theme="calm"] .floating-wa {
+  background: var(--cta);
+}
+.floating-wa.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+.floating-wa:hover {
+  box-shadow: 0 20px 40px -14px rgba(20, 32, 31, 0.6);
+}
+.floating-wa svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Reduced motion: kill every loop/parallax, keep simple fades ------*/
+@media (prefers-reduced-motion: reduce) {
+  .trust-track,
+  .seal-ring,
+  .particle,
+  .tools-img,
+  .tooth-img {
+    animation: none !important;
+  }
+  .particle {
+    opacity: 0.6;
+  }
+  .cursor {
+    display: none !important;
+  }
+  .floating-wa {
+    transform: none;
+    opacity: 0;
+    transition: opacity 320ms var(--ease);
+  }
+  .floating-wa.is-visible {
+    transform: none;
+    opacity: 1;
+  }
+  .hero-calm-media {
+    clip-path: none !important;
+  }
+  .fv-item,
+  .js .fv-item {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    padding-block: 28px;
+    border-bottom: 1px solid color-mix(in srgb, var(--on-primary) 22%, transparent);
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="demo-banner">Demonstração — fotos, números e depoimentos ilustrativos. Substitua por dados reais antes de publicar.</div>
+<div class="site-shell">
+<header class="site-header" id="site-header">
+      <a class="logo" href="#inicio" aria-label="Clínica Aurora — voltar ao início">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 22c2-10 24-10 24 0" fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M16 5c-4 0-6 3-6 7 0 3 1 5 2 7 .7 1.6 1 3 1 5 0 1.4 1 2 3 2s3-.6 3-2c0-2 .3-3.4 1-5 1-2 2-4 2-7 0-4-2-7-6-7z" fill="var(--primary)" opacity=".92"/>
+          <circle cx="16" cy="11" r="2.4" fill="var(--lime)"/>
+        </svg><span>Aurora</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal"><a href="#tratamentos">Tratamentos</a><a href="#primeira-consulta">Primeira consulta</a><a href="#equipe">Equipe</a><a href="#localizacao">Localização</a></nav>
+      <a class="btn btn--cta header-cta" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cl%C3%ADnica%20Aurora%20e%20gostaria%20de%20agendar%20uma%20consulta." data-track="whatsapp_click" data-magnetic data-cursor>
+        Agendar<span class="header-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </header>
+<main id="conteudo">
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap"><div class="grid-12 hero-grid" data-hero-root>
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow" data-hero="eyebrow">Odontologia em Goiânia</p>
+          <h1 class="hero-title" id="hero-title"><span class="line-mask"><span class="hero-line" data-hero-line>Seu sorriso</span></span><span class="line-mask"><span class="hero-line hero-line--accent" data-hero-line>em boas</span></span><span class="line-mask"><span class="hero-line" data-hero-line>mãos.</span></span></h1>
+          <p class="hero-sub" data-hero="sub">Atendimento calmo, plano claro e sem surpresa. Fale com a gente e agende pelo WhatsApp.</p>
+          <div class="hero-actions" data-hero="actions">
+            <a class="btn btn--cta btn--lg" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cl%C3%ADnica%20Aurora%20e%20gostaria%20de%20agendar%20uma%20consulta." data-magnetic data-track="whatsapp_click" data-cursor>Agendar pelo WhatsApp
+              <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <div class="social-proof"><div class="avatars" aria-hidden="true"><img src="images/avatars/avatar-1.svg" alt="" aria-hidden="true" width="48" height="48" loading="eager" decoding="sync" fetchpriority="high"><img src="images/avatars/avatar-2.svg" alt="" aria-hidden="true" width="48" height="48" loading="eager" decoding="sync" fetchpriority="high"><img src="images/avatars/avatar-3.svg" alt="" aria-hidden="true" width="48" height="48" loading="eager" decoding="sync" fetchpriority="high"></div><span class="badge">Pacientes bem cuidados</span></div>
+          </div>
+        </div>
+        <div class="hero-scene" data-scene data-tooth-parallax>
+          <div class="scene-inner" data-scene-inner>
+            <div class="scene-layer layer-shadow" data-layer="shadow"><img src="images/hero/shadow.svg" alt="" aria-hidden="true" width="700" height="700" class="" loading="lazy" decoding="async" ></div><div class="scene-layer layer-scaffold" data-layer="scaffold"><img src="images/hero/scaffold.svg" alt="" aria-hidden="true" width="700" height="700" class="" loading="lazy" decoding="async" ></div><div class="scene-layer layer-tooth" data-layer="tooth"><img src="images/hero/tooth.svg" alt="Dente-monumento sendo restaurado por uma mini-equipe" aria-hidden="false" width="700" height="700" class="tooth-img" loading="eager" decoding="async" fetchpriority="high"></div><div class="scene-layer layer-worker-1" data-layer="worker-1"><img src="images/hero/worker-1.svg" alt="" aria-hidden="true" width="700" height="700" class="" loading="lazy" decoding="async" ></div><div class="scene-layer layer-worker-2" data-layer="worker-2"><img src="images/hero/worker-2.svg" alt="" aria-hidden="true" width="700" height="700" class="" loading="lazy" decoding="async" ></div><div class="scene-layer layer-worker-3" data-layer="worker-3"><img src="images/hero/worker-3.svg" alt="" aria-hidden="true" width="700" height="700" class="" loading="lazy" decoding="async" ></div><div class="scene-layer layer-tools" data-layer="tools"><img src="images/hero/tools.svg" alt="" aria-hidden="true" width="700" height="700" class="tools-img" loading="lazy" decoding="async" ></div><div class="scene-layer layer-particles" data-layer="particles"><img src="images/hero/particles.svg" alt="" aria-hidden="true" width="700" height="700" class="" loading="lazy" decoding="async" ></div>
+            <div class="layer-particles" data-layer="particles" aria-hidden="true"><span class="particle" style="--x:22%;--y:24%;--size:7px;--delay:0.2s;--dur:6.2s;--particle-color:#E6F55A;--drift:7px"></span><span class="particle" style="--x:68%;--y:18%;--size:5px;--delay:1.4s;--dur:5.4s;--particle-color:#6BA3DC;--drift:5px"></span><span class="particle" style="--x:81%;--y:42%;--size:6px;--delay:2.1s;--dur:7.1s;--particle-color:#E6F55A;--drift:6px"></span><span class="particle" style="--x:16%;--y:56%;--size:5px;--delay:0.9s;--dur:6.6s;--particle-color:#6BA3DC;--drift:5px"></span><span class="particle" style="--x:59%;--y:68%;--size:8px;--delay:1.8s;--dur:5.8s;--particle-color:#E6F55A;--drift:8px"></span><span class="particle" style="--x:35%;--y:79%;--size:5px;--delay:3.2s;--dur:6.9s;--particle-color:#FFFFFF;--drift:5px"></span><span class="particle" style="--x:91%;--y:72%;--size:6px;--delay:2.6s;--dur:5.2s;--particle-color:#6BA3DC;--drift:6px"></span><span class="particle" style="--x:47%;--y:12%;--size:4px;--delay:4.1s;--dur:7.4s;--particle-color:#E6F55A;--drift:4px"></span><span class="particle" style="--x:9%;--y:38%;--size:4px;--delay:3.7s;--dur:5.6s;--particle-color:#6BA3DC;--drift:4px"></span><span class="particle" style="--x:74%;--y:88%;--size:5px;--delay:0.5s;--dur:6.1s;--particle-color:#E6F55A;--drift:5px"></span></div>
+            <div class="stat-blob" data-blob>
+              <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 8c30-2 46 18 62 38 17 21 32 46 27 72-5 25-29 49-55 62-25 13-55 15-77 1C35 166 17 137 14 108 11 79 24 48 45 29 61 15 78 9 100 8Z"/></svg>
+              <div class="stat-content"><span class="stat-number" >1</span><span class="stat-label">para agendar pelo WhatsApp</span></div>
+            </div>
+            <a class="seal " href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cl%C3%ADnica%20Aurora%20e%20gostaria%20de%20agendar%20uma%20consulta." aria-label="AGENDE SUA CONSULTA · AGENDE SUA CONSULTA ·" title="Clínica Aurora — Agendar pelo WhatsApp" data-seal data-magnetic data-cursor>
+      <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="seal-a" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+        <text><textPath href="#seal-a">AGENDE SUA CONSULTA · AGENDE SUA CONSULTA · </textPath></text>
+      </svg>
+      <span class="seal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+          </div>
+          <div class="hero-fold-extra"><img class="happy-person" src="images/hero/happy-person.svg" alt="Pessoa sorrindo — imagem ilustrativa" width="300" height="360" loading="eager" decoding="sync" fetchpriority="high" data-happy></div>
+        </div>
+      </div></div>
+    </section>
+<section class="trust" aria-label="Sinais de confiança"><div class="trust-band"><div class="trust-track" data-marquee ><span class="trust-band__label">Clínica Aurora</span><span class="trust-item">Atendimento acolhedor</span><span class="trust-item">Plano de tratamento claro</span><span class="trust-item">Agenda pelo WhatsApp</span><span class="trust-item">Goiânia - GO</span></div><div class="trust-track" data-marquee aria-hidden="true"><span class="trust-band__label">Clínica Aurora</span><span class="trust-item">Atendimento acolhedor</span><span class="trust-item">Plano de tratamento claro</span><span class="trust-item">Agenda pelo WhatsApp</span><span class="trust-item">Goiânia - GO</span></div></div></section>
+<section class="treatments section" id="tratamentos" aria-labelledby="treatments-title" data-section="treatments">
+      <div class="wrap"><div class="section-head" data-reveal><span class="eyebrow">O que fazemos</span>
+        <h2 class="section-title" id="treatments-title">Tratamentos</h2><p class="section-lead">Cada caso é um caso. Escolha o que você procura e a gente conversa pelo WhatsApp.</p></div>
+        <div class="treat-stack" data-treat-stack><article class="treat-card" data-treat-card style="z-index:1">
+          <div><span class="treat-index">01 / 06</span>
+            <h3 class="treat-name">Implante dentário</h3><p class="treat-text">Para devolver a função e a confiança de sorrir sem pensar duas vezes.</p>
+            <a class="treat-link" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Implante%20dent%C3%A1rio%20na%20Cl%C3%ADnica%20Aurora.%20Podem%20me%20ajudar%20a%20agendar%3F" data-track="whatsapp_click" data-cursor>Agendar este tratamento
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="treat-visual"><img src="images/treatments/implante.svg" alt="Ilustração de um implante dentário" width="300" height="300" loading="lazy" decoding="async"></div>
+        </article><article class="treat-card" data-treat-card style="z-index:2">
+          <div><span class="treat-index">02 / 06</span>
+            <h3 class="treat-name">Lentes de contato</h3><p class="treat-text">Formato e cor ajustados ao seu rosto, com resultado discreto.</p>
+            <a class="treat-link" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Lentes%20de%20contato%20na%20Cl%C3%ADnica%20Aurora.%20Podem%20me%20ajudar%20a%20agendar%3F" data-track="whatsapp_click" data-cursor>Agendar este tratamento
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="treat-visual"><img src="images/treatments/lentes.svg" alt="Ilustração de lentes dentárias" width="300" height="300" loading="lazy" decoding="async"></div>
+        </article><article class="treat-card" data-treat-card style="z-index:3">
+          <div><span class="treat-index">03 / 06</span>
+            <h3 class="treat-name">Clareamento</h3><p class="treat-text">Um tom mais claro, feito com acompanhamento e sem exageros.</p>
+            <a class="treat-link" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Clareamento%20na%20Cl%C3%ADnica%20Aurora.%20Podem%20me%20ajudar%20a%20agendar%3F" data-track="whatsapp_click" data-cursor>Agendar este tratamento
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="treat-visual"><img src="images/treatments/clareamento.svg" alt="Ilustração de dente clareado" width="300" height="300" loading="lazy" decoding="async"></div>
+        </article><article class="treat-card" data-treat-card style="z-index:4">
+          <div><span class="treat-index">04 / 06</span>
+            <h3 class="treat-name">Ortodontia</h3><p class="treat-text">Alinhamento com acompanhamento de perto, do começo ao fim.</p>
+            <a class="treat-link" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Ortodontia%20na%20Cl%C3%ADnica%20Aurora.%20Podem%20me%20ajudar%20a%20agendar%3F" data-track="whatsapp_click" data-cursor>Agendar este tratamento
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="treat-visual"><img src="images/treatments/ortodontia.svg" alt="Ilustração de arco dental com alinhador" width="300" height="300" loading="lazy" decoding="async"></div>
+        </article><article class="treat-card" data-treat-card style="z-index:5">
+          <div><span class="treat-index">05 / 06</span>
+            <h3 class="treat-name">Limpeza</h3><p class="treat-text">A manutenção simples que evita surpresas e mantém a boca saudável.</p>
+            <a class="treat-link" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Limpeza%20na%20Cl%C3%ADnica%20Aurora.%20Podem%20me%20ajudar%20a%20agendar%3F" data-track="whatsapp_click" data-cursor>Agendar este tratamento
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="treat-visual"><img src="images/treatments/limpeza.svg" alt="Ilustração de ferramenta de limpeza" width="300" height="300" loading="lazy" decoding="async"></div>
+        </article><article class="treat-card" data-treat-card style="z-index:6">
+          <div><span class="treat-index">06 / 06</span>
+            <h3 class="treat-name">Urgência</h3><p class="treat-text">Dor ou emergência? A gente te orienta e encontra um horário.</p>
+            <a class="treat-link" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Urg%C3%AAncia%20na%20Cl%C3%ADnica%20Aurora.%20Podem%20me%20ajudar%20a%20agendar%3F" data-track="whatsapp_click" data-cursor>Agendar este tratamento
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="treat-visual"><img src="images/treatments/urgencia.svg" alt="Ilustração de atendimento de urgência" width="300" height="300" loading="lazy" decoding="async"></div>
+        </article></div>
+      </div></section>
+<section class="section" id="antes-depois" aria-labelledby="ba-title">
+      <div class="wrap"><div class="section-head" data-reveal><span class="eyebrow">Antes e depois</span>
+        <h2 class="section-title" id="ba-title">O que muda no dia a dia</h2></div>
+        <div class="ba-frame" data-ba>
+          <img src="images/before-after/before.svg" alt="Ilustração representando o sorriso antes do tratamento" width="1200" height="675" loading="lazy" decoding="async">
+          <img class="ba-after" src="images/before-after/after.svg" alt="Ilustração representando o sorriso depois do tratamento" width="1200" height="675" loading="lazy" decoding="async">
+          <span class="ba-tag ba-tag--before" aria-hidden="true">Antes</span><span class="ba-tag ba-tag--after" aria-hidden="true">Depois</span>
+          <span class="ba-line" aria-hidden="true"></span>
+          <span class="ba-handle" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M10 8L5 13l5 5M16 8l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <label class="sr-only" for="ba-range">Arraste para comparar antes e depois</label>
+          <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois">
+        </div><p class="ba-note">Imagens ilustrativas. Resultados reais só com autorização escrita da paciente e dentro das regras do CFO.</p>
+      </div></section>
+<section class="first-visit" id="primeira-consulta" aria-labelledby="fv-title" data-first-visit>
+      <div class="wrap"><div class="section-head" data-reveal><span class="eyebrow">Primeira consulta</span>
+        <h2 class="section-title" id="fv-title">Você não precisa ter medo de chegar</h2><p class="section-lead">Quatro passos simples. O primeiro é só conversar.</p></div>
+        <div class="fv-stage" data-fv-stage><article class="fv-item" data-fv-item data-index="0" aria-label="Passo 01: Acolhimento"><div class="fv-number" aria-hidden="true">01</div><div class="fv-copy"><h3>Acolhimento</h3><p>Você chega, é recebido pelo nome e conta o que te trouxe até aqui. Sem pressa.</p></div></article><article class="fv-item" data-fv-item data-index="1" aria-label="Passo 02: Avaliação"><div class="fv-number" aria-hidden="true">02</div><div class="fv-copy"><h3>Avaliação</h3><p>Olhamos a boca com calma, com imagens e exames quando precisar. Você entende o que vê.</p></div></article><article class="fv-item" data-fv-item data-index="2" aria-label="Passo 03: Plano"><div class="fv-number" aria-hidden="true">03</div><div class="fv-copy"><h3>Plano</h3><p>Você recebe um plano por escrito, com etapas, tempo e custos. Sem surpresa na cadeira.</p></div></article><article class="fv-item" data-fv-item data-index="3" aria-label="Passo 04: Início"><div class="fv-number" aria-hidden="true">04</div><div class="fv-copy"><h3>Início</h3><p>Quando você decidir, começamos. No seu ritmo, com acompanhamento de verdade.</p></div></article></div><div class="fv-progress" aria-hidden="true" data-fv-progress><span class="is-active"></span><span class=""></span><span class=""></span><span class=""></span></div>
+      </div></section>
+<section class="section" id="equipe" aria-labelledby="team-title"><div class="wrap">
+      <div class="section-head" data-reveal><span class="eyebrow">Quem cuida de você</span><h2 class="section-title" id="team-title">Pessoas, não só profissionais</h2></div>
+      <div class="team-grid"><article class="team-card" data-reveal><div class="team-photo" data-team-photo>
+        <img src="images/team/team-1.svg" alt="Retrato ilustrativo da responsável técnica" width="400" height="500" loading="lazy" decoding="async"></div>
+        <h3 class="team-name">Dra. Ana name</h3><p class="team-role">Dentista — responsável técnica</p><span class="team-cro">CRO-GO 00000</span></article><article class="team-card" data-reveal><div class="team-photo" data-team-photo>
+        <img src="images/team/team-2.svg" alt="Retrato ilustrativo do dentista" width="400" height="500" loading="lazy" decoding="async"></div>
+        <h3 class="team-name">Dr. Lucas name</h3><p class="team-role">Implantodontia</p><span class="team-cro">CRO-GO 00000</span></article><article class="team-card" data-reveal><div class="team-photo" data-team-photo>
+        <img src="images/team/team-3.svg" alt="Retrato ilustrativo da dentista" width="400" height="500" loading="lazy" decoding="async"></div>
+        <h3 class="team-name">Dra. Marina name</h3><p class="team-role">Odontopediatria</p><span class="team-cro">CRO-GO 00000</span></article></div><p class="ba-note">Fotos ilustrativas. Substitua por fotos reais com autorização de uso de imagem.</p>
+    </div></section>
+<section class="section" id="depoimentos" aria-labelledby="ts-title"><div class="wrap">
+      <div class="ts-head" data-reveal><div><span class="eyebrow">Quem já passou por aqui</span><h2 class="section-title" id="ts-title">Palavras de quem voltou</h2></div>
+        <div class="ts-controls">
+          <button class="ts-arrow" type="button" data-ts-prev aria-label="Depoimento anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="ts-arrow" type="button" data-ts-next aria-label="Próximo depoimento"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div></div>
+      <div class="ts-track" data-ts-track role="region" aria-label="Carrossel de depoimentos" tabindex="0"><blockquote class="ts-card"><p class="ts-quote">“Cheguei com medo e sai com um plano na mão. Ninguém me apressou, isso fez toda a diferença.”</p><footer class="ts-person">Paciente A<span class="ts-detail">Depoimento ilustrativo</span></footer></blockquote><blockquote class="ts-card"><p class="ts-quote">“Agendei pelo WhatsApp à noite e no dia seguinte já tinha horário. Simples assim.”</p><footer class="ts-person">Paciente B<span class="ts-detail">Depoimento ilustrativo</span></footer></blockquote><blockquote class="ts-card"><p class="ts-quote">“O plano veio escrito, com cada etapa e cada custo. Soube exatamente o que ia acontecer.”</p><footer class="ts-person">Paciente C<span class="ts-detail">Depoimento ilustrativo</span></footer></blockquote></div>
+      <p class="ts-note">Depoimentos ilustrativos. Substitua por relatos reais com autorização escrita (LGPD).</p>
+    </div></section>
+<section class="location" id="localizacao" aria-labelledby="loc-title"><div class="wrap"><div class="loc-grid">
+      <div data-reveal><span class="eyebrow">Onde estamos</span><h2 class="section-title" id="loc-title">Perto de você, em Goiânia</h2>
+        <p class="loc-address">Av. Exemplo, 1000 — Setor Bueno, Goiânia - GO</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Av.+Exemplo,+1000+—+Setor+Bueno,+Goiânia+-+GO" target="_blank" rel="noopener" data-track="map_open" data-cursor>Como chegar
+          <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M7 4h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="loc-hours"><strong class="loc-status" data-open-status aria-live="polite">Fechado agora</strong>
+          <p class="ba-note" data-open-detail></p><h3 class="sr-only">Horários</h3><div class="loc-hour-row"><span>Segunda a sexta</span><span>08:00 — 18:00</span></div><div class="loc-hour-row"><span>Sábado</span><span>08:00 — 12:00</span></div></div>
+      </div>
+      <div class="map" data-reveal-left>
+        <svg viewBox="0 0 600 480" role="img" aria-label="Localização da clínica" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="480" fill="var(--surface)"/>
+          <path d="M-20 120H620 M-20 260H620 M-20 390H620 M110 -20V500 M300 -20V500 M470 -20V500" stroke="var(--card)" stroke-width="26"/>
+          <path d="M-20 120H620 M-20 260H620 M-20 390H620 M110 -20V500 M300 -20V500 M470 -20V500" stroke="var(--line)" stroke-width="2"/>
+          <path d="M-30 470L200 300 360 350 640 180" stroke="var(--blue)" stroke-width="14" fill="none" opacity=".45"/>
+          <rect x="120" y="140" width="150" height="94" rx="10" fill="var(--blue)" opacity=".16"/>
+          <rect x="330" y="280" width="110" height="80" rx="10" fill="var(--lime)" opacity=".35"/>
+          <circle cx="520" cy="90" r="46" fill="var(--blue)" opacity=".15"/>
+          <text x="28" y="52" font-size="18" font-family="sans-serif" font-weight="700" fill="var(--muted)" opacity=".65">Goiânia</text>
+        </svg>
+        <span class="map-pin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg></span>
+      </div>
+    </div></div>
+    <script type="application/json" id="hours-data">{&quot;hours&quot;: [{&quot;day&quot;: &quot;Segunda a sexta&quot;, &quot;open&quot;: &quot;08:00&quot;, &quot;close&quot;: &quot;18:00&quot;}, {&quot;day&quot;: &quot;Sábado&quot;, &quot;open&quot;: &quot;08:00&quot;, &quot;close&quot;: &quot;12:00&quot;}], &quot;timezone&quot;: &quot;America/Sao_Paulo&quot;, &quot;labels&quot;: {&quot;eyebrow&quot;: &quot;Onde estamos&quot;, &quot;title&quot;: &quot;Perto de você, em Goiânia&quot;, &quot;address&quot;: &quot;Av. Exemplo, 1000 — Setor Bueno, Goiânia - GO&quot;, &quot;howToGetThere&quot;: &quot;Como chegar&quot;, &quot;mapPinLabel&quot;: &quot;Localização da clínica&quot;, &quot;hoursTitle&quot;: &quot;Horários&quot;, &quot;openLabel&quot;: &quot;Aberto agora&quot;, &quot;closedLabel&quot;: &quot;Fechado agora&quot;, &quot;opensAtLabel&quot;: &quot;Abre às&quot;, &quot;closesAtLabel&quot;: &quot;Fecha às&quot;, &quot;todayLabel&quot;: &quot;Hoje&quot;}}</script>
+  </section>
+<section class="final-cta" id="agendar" aria-labelledby="final-title" data-final-cta>
+      <a class="seal final-seal" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cl%C3%ADnica%20Aurora%20e%20gostaria%20de%20agendar%20uma%20consulta." aria-label="AGENDE SUA CONSULTA · AGENDE SUA CONSULTA ·" title="Clínica Aurora — Agendar pelo WhatsApp" data-seal data-magnetic data-cursor>
+      <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="seal-b" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+        <text><textPath href="#seal-b">AGENDE SUA CONSULTA · AGENDE SUA CONSULTA · </textPath></text>
+      </svg>
+      <span class="seal-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+      <div class="wrap" data-final-content>
+        <span class="eyebrow" data-reveal>O próximo passo</span>
+        <h2 class="final-title" id="final-title" data-reveal>Vamos cuidar disso juntos?</h2>
+        <p class="final-text" data-reveal>Uma mensagem e a gente já te ajuda a escolher o melhor horário.</p>
+        <a class="btn btn--cta btn--lg" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cl%C3%ADnica%20Aurora%20e%20gostaria%20de%20agendar%20uma%20consulta." data-track="whatsapp_click" data-magnetic data-cursor data-reveal>Agendar pelo WhatsApp
+          <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <form class="final-form" data-final-form data-reveal>
+          <div><label for="ff-name">nome</label><input id="ff-name" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></div>
+          <div><label for="ff-phone">telefone</label><input id="ff-phone" name="telefone" type="tel" placeholder="(62) 9xxxx-xxxx" autocomplete="tel" required></div>
+          <div><label for="ff-treatment">tratamento</label><select id="ff-treatment" name="tratamento"><option value="Implante dentário">Implante dentário</option><option value="Lentes de contato">Lentes de contato</option><option value="Clareamento">Clareamento</option><option value="Ortodontia">Ortodontia</option><option value="Limpeza">Limpeza</option><option value="Urgência">Urgência</option></select></div>
+          <button class="btn btn--cta" type="submit" data-track="whatsapp_click" data-cursor>Enviar pelo WhatsApp</button>
+        </form>
+      </div></section>
+</main>
+<footer class="footer"><div class="wrap">
+      <div class="footer-top"><div><a class="logo" href="#inicio" aria-label="Clínica Aurora — início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22c2-10 24-10 24 0" fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M16 5c-4 0-6 3-6 7 0 3 1 5 2 7 .7 1.6 1 3 1 5 0 1.4 1 2 3 2s3-.6 3-2c0-2 .3-3.4 1-5 1-2 2-4 2-7 0-4-2-7-6-7z" fill="var(--primary)" opacity=".92"/>
+        <circle cx="16" cy="11" r="2.4" fill="var(--lime)"/></svg><span>Aurora</span></a>
+        <p class="ba-note">Clínica Aurora — demonstração</p></div>
+        <nav class="footer-links" aria-label="Links do rodapé"><a href="#tratamentos">Tratamentos</a><a href="#primeira-consulta">Primeira consulta</a><a href="#equipe">Equipe</a><a href="#localizacao">Localização</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a></nav>
+      </div>
+      <div class="footer-bottom"><span>Responsável técnico: Dra. Nome — CRO-GO 00000</span><span>CNPJ 00.000.000/0001-00</span><span>© 2026 Todos os direitos reservados</span></div>
+    </div></footer>
+</div>
+<a class="floating-wa" id="floating-wa" href="https://wa.me/62999990000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cl%C3%ADnica%20Aurora%20e%20gostaria%20de%20agendar%20uma%20consulta." aria-label="Clínica Aurora: agendar pelo WhatsApp" data-track="whatsapp_click" data-cursor><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.15 1.6 5.95L0 24l6.3-1.66a11.86 11.86 0 0 0 5.75 1.46h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.43-8.43ZM12.05 21.56a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.88 9.88 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.9a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.91-9.93 9.91Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.34.22-.64.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.34.44-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.08 3.17 5.04 4.45.7.3 1.25.48 1.68.62.7.22 1.34.19 1.85.12.56-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.25-.2-.55-.35Z"/></svg></a>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>

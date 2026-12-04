@@ -1,0 +1,30 @@
+---
+import { site } from "../utils";
+const { firstVisit } = site;
+---
+
+<section class="first-visit" id="primeira-consulta" aria-labelledby="fv-title" data-first-visit>
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{firstVisit.eyebrow}</span>
+      <h2 class="section-title" id="fv-title">{firstVisit.title}</h2>
+      <p class="section-lead">{firstVisit.description}</p>
+    </div>
+
+    <div class="fv-stage" data-fv-stage>
+      {firstVisit.steps.map((step, i) => (
+        <article class="fv-item" data-fv-item data-index={i} aria-label={`Passo ${step.number}: ${step.title}`}>
+          <div class="fv-number" aria-hidden="true">{step.number}</div>
+          <div class="fv-copy">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="fv-progress" aria-hidden="true" data-fv-progress>
+      {firstVisit.steps.map((_, i) => <span class={i === 0 ? "is-active" : ""}></span>)}
+    </div>
+  </div>
+</section>

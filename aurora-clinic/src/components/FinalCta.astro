@@ -1,0 +1,42 @@
+---
+import { site, waLink } from "../utils";
+import Seal from "./Seal.astro";
+const { finalCta, treatments, clinic, form, theme } = site;
+const options = treatments.items.map((item) => item.name);
+---
+
+<section class="final-cta" id="agendar" aria-labelledby="final-title" data-final-cta>
+  {theme === "bold" && (
+    <Seal class="final-seal" text={finalCta.sealText} href={waLink()} label={`${clinic.name} — ${finalCta.button}`} />
+  )}
+
+  <div class="wrap" data-final-content>
+    <span class="eyebrow" data-reveal>{finalCta.eyebrow}</span>
+    <h2 class="final-title" id="final-title" data-reveal>{finalCta.title}</h2>
+    <p class="final-text" data-reveal>{finalCta.text}</p>
+    <a class="btn btn--cta btn--lg" href={waLink()} data-track="whatsapp_click" data-magnetic data-cursor data-reveal>
+      {finalCta.button}
+      <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    {form.active && (
+      <form class="final-form" data-final-form data-reveal>
+        <div>
+          <label for="ff-name">{form.fields[0]}</label>
+          <input id="ff-name" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="ff-phone">{form.fields[1]}</label>
+          <input id="ff-phone" name="telefone" type="tel" placeholder="(62) 9xxxx-xxxx" autocomplete="tel" required />
+        </div>
+        <div>
+          <label for="ff-treatment">{form.fields[2]}</label>
+          <select id="ff-treatment" name="tratamento">
+            {options.map((name) => <option value={name}>{name}</option>)}
+          </select>
+        </div>
+        <button class="btn btn--cta" type="submit" data-track="whatsapp_click" data-cursor>{form.button}</button>
+      </form>
+    )}
+  </div>
+</section>

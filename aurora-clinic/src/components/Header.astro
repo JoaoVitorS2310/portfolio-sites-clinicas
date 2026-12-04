@@ -1,0 +1,32 @@
+---
+import { site, waLink } from "../utils";
+const { clinic, nav, headerCta } = site;
+---
+
+<header class="site-header" id="site-header">
+  <a class="logo" href="#inicio" aria-label={`${clinic.name} — voltar ao início`}>
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M4 22c2-10 24-10 24 0" fill="none" stroke="var(--primary)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M16 5c-4 0-6 3-6 7 0 3 1 5 2 7 .7 1.6 1 3 1 5 0 1.4 1 2 3 2s3-.6 3-2c0-2 .3-3.4 1-5 1-2 2-4 2-7 0-4-2-7-6-7z" fill="var(--primary)" opacity=".92"/>
+      <circle cx="16" cy="11" r="2.4" fill="var(--lime)"/>
+    </svg>
+    <span>{clinic.shortName}</span>
+  </a>
+
+  <nav class="nav" aria-label="Navegação principal">
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+
+  <a
+    class="btn btn--cta header-cta"
+    href={waLink()}
+    data-track="whatsapp_click"
+    data-magnetic
+    data-cursor
+  >
+    {headerCta}
+    <span class="header-arrow" aria-hidden="true">
+      <svg viewBox="0 0 16 16"><path d="M3 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+</header>

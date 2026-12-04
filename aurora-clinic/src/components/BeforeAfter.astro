@@ -1,0 +1,27 @@
+---
+import { site } from "../utils";
+const { beforeAfter } = site;
+---
+
+<section class="section" id="antes-depois" aria-labelledby="ba-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{beforeAfter.eyebrow}</span>
+      <h2 class="section-title" id="ba-title">{beforeAfter.title}</h2>
+    </div>
+
+    <div class="ba-frame" data-ba>
+      <img src={beforeAfter.before} alt={beforeAfter.beforeAlt} width="1200" height="675" loading="lazy" decoding="async" />
+      <img class="ba-after" src={beforeAfter.after} alt={beforeAfter.afterAlt} width="1200" height="675" loading="lazy" decoding="async" />
+      <span class="ba-tag ba-tag--before" aria-hidden="true">Antes</span>
+      <span class="ba-tag ba-tag--after" aria-hidden="true">Depois</span>
+      <span class="ba-line" aria-hidden="true"></span>
+      <span class="ba-handle" aria-hidden="true">
+        <svg viewBox="0 0 26 26"><path d="M10 8L5 13l5 5M16 8l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <label class="sr-only" for="ba-range">{beforeAfter.handleLabel}</label>
+      <input class="ba-range" id="ba-range" type="range" min="0" max="100" value="50" aria-label={beforeAfter.handleLabel} />
+    </div>
+    <p class="ba-note">{beforeAfter.disclaimer}</p>
+  </div>
+</section>

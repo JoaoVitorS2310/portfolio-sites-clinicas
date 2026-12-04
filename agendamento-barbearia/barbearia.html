@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendamento | Barbearia</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #111;
+      color: #f5f1e8;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 28px;
+      background: #1d1d1d;
+      border: 1px solid #37332a;
+      border-radius: 14px;
+    }
+    h1, h2 { color: #d7b56d; }
+    h1 { margin-top: 0; }
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input, select {
+      color: #fff;
+      background: #292929;
+      border: 1px solid #555;
+    }
+    button {
+      margin-top: 18px;
+      color: #17130a;
+      background: #d7b56d;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #e6c985; }
+    .secondary {
+      color: #f5f1e8;
+      background: #444;
+    }
+    .cancel {
+      width: auto;
+      margin: 10px 0 0;
+      padding: 9px 14px;
+      color: white;
+      background: #a93434;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .tabs button { margin: 0; }
+    .hidden { display: none; }
+    .item {
+      margin: 12px 0;
+      padding: 14px;
+      background: #292929;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+    .note {
+      color: #c9c2b2;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    #mensagem { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Barbearia</h1>
+
+    <div class="tabs">
+      <button type="button" onclick="mostrarTela('cliente')">Agendar horário</button>
+      <button type="button" class="secondary" onclick="abrirAdmin()">Área do dono</button>
+    </div>
+
+    <section id="cliente">
+      <h2>Marque seu horário</h2>
+      <form id="formAgendamento">
+        <label for="nome">Seu nome</label>
+        <input id="nome" required maxlength="60" placeholder="Nome completo">
+
+        <label for="telefone">Telefone</label>
+        <input id="telefone" required maxlength="30" placeholder="(00) 00000-0000">
+
+        <label for="servico">Serviço</label>
+        <select id="servico" required>
+          <option value="">Escolha um serviço</option>
+          <option>Corte de cabelo</option>
+          <option>Barba</option>
+          <option>Cabelo e barba</option>
+          <option>Sobrancelha</option>
+        </select>
+
+        <label for="data">Dia</label>
+        <input id="data" type="date" required>
+
+        <label for="horario">Horário</label>
+        <select id="horario" required>
+          <option value="">Escolha primeiro o dia</option>
+        </select>
+
+        <button type="submit">Confirmar agendamento</button>
+      </form>
+      <p id="mensagem" role="status"></p>
+      <p class="note">Horários disponíveis das 9h às 18h, em intervalos de 30 minutos.</p>
+    </section>
+
+    <section id="admin" class="hidden">
+      <h2>Agendamentos</h2>
+      <div id="lista"></div>
+    </section>
+  </main>
+
+  <script>
+    const SENHA_ADMIN = "1234";
+    const CHAVE = "agendamentos_barbearia_v1";
+    const dataInput = document.getElementById("data");
+    const horarioSelect = document.getElementById("horario");
+
+    function obterAgendamentos() {
+      try {
+        return JSON.parse(localStorage.getItem(CHAVE) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarAgendamentos(lista) {
+      localStorage.setItem(CHAVE, JSON.stringify(lista));
+    }
+
+    function dataLocalISO(data) {
+      const ano = data.getFullYear();
+      const mes = String(data.getMonth() + 1).padStart(2, "0");
+      const dia = String(data.getDate()).padStart(2, "0");
+      return `${ano}-${mes}-${dia}`;
+    }
+
+    dataInput.min = dataLocalISO(new Date());
+
+    function atualizarHorarios() {
+      const dia = dataInput.value;
+      horarioSelect.innerHTML = '<option value="">Escolha um horário</option>';
+
+      if (!dia) return;
+
+      const ocupados = obterAgendamentos()
+        .filter(a => a.data === dia)
+        .map(a => a.horario);
+
+      for (let minutos = 9 * 60; minutos <= 18 * 60; minutos += 30) {
+        const hora = String(Math.floor(minutos / 60)).padStart(2, "0");
+        const minuto = String(minutos % 60).padStart(2, "0");
+        const horario = `${hora}:${minuto}`;
+
+        if (!ocupados.includes(horario)) {
+          const opcao = document.createElement("option");
+          opcao.value = horario;
+          opcao.textContent = horario;
+          horarioSelect.appendChild(opcao);
+        }
+      }
+    }
+
+    dataInput.addEventListener("change", atualizarHorarios);
+
+    document.getElementById("formAgendamento").addEventListener("submit", function(evento) {
+      evento.preventDefault();
+
+      const agendamentos = obterAgendamentos();
+      const novo = {
+        id: Date.now().toString(),
+        nome: document.getElementById("nome").value.trim(),
+        telefone: document.getElementById("telefone").value.trim(),
+        servico: document.getElementById("servico").value,
+        data: dataInput.value,
+        horario: horarioSelect.value
+      };
+
+      if (!novo.horario) {
+        document.getElementById("mensagem").textContent = "Escolha um horário disponível.";
+        return;
+      }
+
+      const ocupado = agendamentos.some(a =>
+        a.data === novo.data && a.horario === novo.horario
+      );
+
+      if (ocupado) {
+        document.getElementById("mensagem").textContent =
+          "Esse horário acabou de ser ocupado. Escolha outro.";
+        atualizarHorarios();
+        return;
+      }
+
+      agendamentos.push(novo);
+      salvarAgendamentos(agendamentos);
+
+      document.getElementById("mensagem").textContent =
+        `Agendamento confirmado para ${novo.data}, às ${novo.horario}.`;
+      this.reset();
+      horarioSelect.innerHTML = '<option value="">Escolha primeiro o dia</option>';
+    });
+
+    function mostrarTela(tela) {
+      document.getElementById("cliente").classList.toggle("hidden", tela !== "cliente");
+      document.getElementById("admin").classList.toggle("hidden", tela !== "admin");
+    }
+
+    function abrirAdmin() {
+      const senha = prompt("Digite a senha do dono:");
+      if (senha !== SENHA_ADMIN) {
+        if (senha !== null) alert("Senha incorreta.");
+        return;
+      }
+      mostrarTela("admin");
+      renderizarLista();
+    }
+
+    function renderizarLista() {
+      const lista = document.getElementById("lista");
+      const agendamentos = obterAgendamentos().sort((a, b) =>
+        (a.data + a.horario).localeCompare(b.data + b.horario)
+      );
+
+      lista.innerHTML = "";
+
+      if (agendamentos.length === 0) {
+        lista.textContent = "Ainda não há agendamentos.";
+        return;
+      }
+
+      agendamentos.forEach(a => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const info = document.createElement("div");
+        info.textContent =
+          `${a.data} às ${a.horario} — ${a.nome} — ${a.telefone} — ${a.servico}`;
+
+        const botao = document.createElement("button");
+        botao.className = "cancel";
+        botao.textContent = "Cancelar agendamento";
+        botao.onclick = () => cancelarAgendamento(a.id);
+
+        item.append(info, botao);
+        lista.appendChild(item);
+      });
+    }
+
+    function cancelarAgendamento(id) {
+      if (!confirm("Cancelar este agendamento?")) return;
+      salvarAgendamentos(obterAgendamentos().filter(a => a.id !== id));
+      renderizarLista();
+      atualizarHorarios();
+    }
+  </script>
+</body>
+</html>

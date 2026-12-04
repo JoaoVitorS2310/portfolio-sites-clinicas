@@ -1,0 +1,209 @@
+/* ------------------------------------------------------------------
+   Motion primitives. Only transform + opacity are animated.
+-------------------------------------------------------------------*/
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes particle-rise {
+  0% {
+    transform: translate3d(var(--px, 0), 18px, 0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(var(--px, 0) + var(--drift, 8px)), -74px, 0) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes tool-jitter {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+.particle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size, 8px);
+  height: var(--size, 8px);
+  border-radius: 50%;
+  background: var(--particle-color, var(--lime));
+  opacity: 0;
+  animation: particle-rise var(--dur, 6s) ease-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+.particle--square {
+  border-radius: 2px;
+  transform: rotate(18deg);
+}
+.tools-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: tool-jitter 3.4s var(--ease-in-out) infinite;
+  transform-origin: 62% 62%;
+}
+.tooth-img {
+  animation: breathe 4s var(--ease-in-out) infinite;
+  transform-origin: 50% 60%;
+}
+
+/* Magnetic + cursor helpers use CSS variables set from JS ----------*/
+[data-magnetic] {
+  will-change: transform;
+}
+
+/* Estado inicial apenas com JS: sem JS tudo aparece normalmente */
+.js [data-hero-line] {
+  transform: translate3d(0, 110%, 0);
+}
+.js [data-hero="eyebrow"],
+.js [data-hero="sub"],
+.js [data-hero="actions"],
+.js [data-layer],
+.js [data-blob],
+.js [data-happy],
+.js [data-seal] {
+  opacity: 0;
+}
+.js .seal-ring {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-hero-line],
+  .js [data-hero="eyebrow"],
+  .js [data-hero="sub"],
+  .js [data-hero="actions"],
+  .js [data-layer],
+  .js [data-blob],
+  .js [data-happy],
+  .js [data-seal] {
+    transform: none;
+    opacity: 1;
+  }
+  .js .seal-ring {
+    animation: none;
+  }
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  --x: -100px;
+  --y: -100px;
+  --s: 1;
+  z-index: 200;
+  pointer-events: none;
+  transform: translate3d(var(--x), var(--y), 0);
+  will-change: transform;
+}
+.cursor__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lime);
+  transform: translate(-50%, -50%) scale(var(--s));
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+:root[data-theme="calm"] .cursor__dot {
+  background: var(--cta);
+}
+.cursor.is-large .cursor__dot {
+  --s: 3.1;
+}
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}
+
+.floating-wa {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 90;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: #14201f;
+  box-shadow: 0 16px 34px -14px rgba(20, 32, 31, 0.55);
+  transform: translate3d(0, 150%, 0);
+  transition: transform 520ms var(--ease), box-shadow var(--micro) var(--ease);
+}
+:root[data-theme="calm"] .floating-wa {
+  background: var(--cta);
+}
+.floating-wa.is-visible {
+  transform: translate3d(0, 0, 0);
+}
+.floating-wa:hover {
+  box-shadow: 0 20px 40px -14px rgba(20, 32, 31, 0.6);
+}
+.floating-wa svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Reduced motion: kill every loop/parallax, keep simple fades ------*/
+@media (prefers-reduced-motion: reduce) {
+  .trust-track,
+  .seal-ring,
+  .particle,
+  .tools-img,
+  .tooth-img {
+    animation: none !important;
+  }
+  .particle {
+    opacity: 0.6;
+  }
+  .cursor {
+    display: none !important;
+  }
+  .floating-wa {
+    transform: none;
+    opacity: 0;
+    transition: opacity 320ms var(--ease);
+  }
+  .floating-wa.is-visible {
+    transform: none;
+    opacity: 1;
+  }
+  .hero-calm-media {
+    clip-path: none !important;
+  }
+  .fv-item,
+  .js .fv-item {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    padding-block: 28px;
+    border-bottom: 1px solid color-mix(in srgb, var(--on-primary) 22%, transparent);
+  }
+}

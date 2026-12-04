@@ -1,0 +1,22 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+  href: string;
+  label: string;
+}
+const { text, class: className = "", href, label } = Astro.props;
+const id = `seal-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<a class={`seal ${className}`} href={href} aria-label={text.replace(/\s+/g, " ").trim()} title={label} data-seal data-magnetic data-cursor>
+  <svg class="seal-ring" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <path id={id} d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/>
+    </defs>
+    <text><textPath href={`#${id}`}>{text}</textPath></text>
+  </svg>
+  <span class="seal-arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </span>
+</a>

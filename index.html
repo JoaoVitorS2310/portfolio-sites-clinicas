@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f3b">
+<title>Portfólio | Sites para clínicas — João Vitor Silva Martins</title>
+<meta name="description" content="Projetos de sites responsivos e acessíveis para clínicas e negócios locais: páginas estáticas, automação em Python e agendamento online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173f3b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23f6f1e7'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f7f3ea; --ink:#173f3b; --muted:#52635f; --line:#ded5c6;
+    --accent:#a8552f; --card:#fffdf9; --radius:14px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:auto;padding:0 1.25rem}
+  header{padding:5.5rem 0 2.5rem}
+  .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 1rem}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.08;margin:0 0 1.1rem;letter-spacing:-.02em}
+  .lead{font-size:1.1rem;color:var(--muted);max-width:44rem;margin:0}
+  .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.55rem 1.2rem;border-radius:999px;border:1px solid var(--ink);font-weight:650;text-decoration:none;transition:.2s ease}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{background:#0d2b28}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:#ece5d8}
+  .rule{height:1px;background:var(--line);border:0;margin:0}
+  main{padding:2.5rem 0 4rem}
+  h2{font-family:var(--serif);font-weight:500;font-size:1.9rem;margin:0 0 1.6rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.1rem}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px #173f3b66}
+  .num{font-family:var(--serif);color:var(--accent);font-size:.95rem;letter-spacing:.08em}
+  .card h3{font-family:var(--serif);font-size:1.45rem;font-weight:500;margin:.45rem 0 .55rem}
+  .card p{color:var(--muted);margin:0 0 1rem;font-size:.97rem}
+  .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;margin-bottom:1.2rem}
+  .tag{font-size:.74rem;padding:.15rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  .links{display:flex;gap:1rem;font-size:.9rem;font-weight:650}
+  .links a{color:var(--accent);text-underline-offset:3px}
+  footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--accent)}
+  @media (max-width:600px){header{padding-top:3.5rem}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Portfólio de projetos</p>
+      <h1>Sites que aproximam<br>clínicas de pessoas.</h1>
+      <p class="lead">Projeto de front-end para clínicas e negócios locais. Aqui estão páginas responsivas, acessíveis e prontas para publicar, além de uma automação que gera demos personalizadas em escala.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+        <a class="btn btn-ghost" href="https://github.com/JoaoVitorS2310/portfolio-sites-clinicas">Repositório no GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="rule">
+
+  <main class="wrap" id="projetos">
+    <h2>Projetos selecionados</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="num">01 / Clínica médica</span>
+        <h3>Naves Clinic</h3>
+        <p>Landing page de clínica de saúde com formulário de agendamento validado, consentimento de LGPD e envio por WhatsApp ou e-mail.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Acessibilidade</span></div>
+        <div class="links"><a href="naves-clinic/index.html">Ver demo →</a><a href="https://github.com/JoaoVitorS2310/portfolio-sites-clinicas/tree/main/naves-clinic">Código</a></div>
+      </article>
+
+      <article class="card">
+        <span class="num">02 / Template Astro</span>
+        <h3>Clínica Aurora</h3>
+        <p>Site odontológico premium com dois temas visuais, animações com GSAP e Lenis, conteúdo configurável em JSON e build estático.</p>
+        <div class="tags"><span class="tag">Astro</span><span class="tag">CSS</span><span class="tag">GSAP</span><span class="tag">SEO</span></div>
+        <div class="links"><a href="aurora-clinic/dist/index.html">Ver demo →</a><a href="https://github.com/JoaoVitorS2310/portfolio-sites-clinicas/tree/main/aurora-clinic">Código</a></div>
+      </article>
+
+      <article class="card">
+        <span class="num">03 / Arquivo único</span>
+        <h3>Aurora Odontologia</h3>
+        <p>Landing page de campanha em um único arquivo, com comparador de antes e depois, seções de tratamentos e CTA pelo WhatsApp.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        <div class="links"><a href="aurora-odontologia/index.html">Ver demo →</a><a href="https://github.com/JoaoVitorS2310/portfolio-sites-clinicas/tree/main/aurora-odontologia">Código</a></div>
+      </article>
+
+      <article class="card">
+        <span class="num">04 / Automação</span>
+        <h3>Gerador de sites de demo</h3>
+        <p>Script em Python que transforma um JSON com dados da clínica em um site autocontido, com WhatsApp e identidade personalizados.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Stdlib</span><span class="tag">Automação</span></div>
+        <div class="links"><a href="gerador-sites-demo/odonto-slim/index.html">Ver exemplo →</a><a href="https://github.com/JoaoVitorS2310/portfolio-sites-clinicas/tree/main/gerador-sites-demo">Código</a></div>
+      </article>
+
+      <article class="card">
+        <span class="num">05 / Exploração visual</span>
+        <h3>Protótipos Aurora</h3>
+        <p>Três versões de landing page odontológica mantidas para documentar decisões de layout, tipografia e hierarquia de conteúdo.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Prototipagem</span></div>
+        <div class="links"><a href="prototipos-aurora/index.html">Ver demo →</a><a href="https://github.com/JoaoVitorS2310/portfolio-sites-clinicas/tree/main/prototipos-aurora">Código</a></div>
+      </article>
+
+      <article class="card">
+        <span class="num">06 / Aplicação web</span>
+        <h3>Agendamento de barbearia</h3>
+        <p>App de reserva de horários com Express, sessões e SQLite, com proteção contra agendamentos duplicados e escape de dados.</p>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SQLite</span></div>
+        <div class="links"><a href="agendamento-barbearia/barbearia.html">Ver protótipo →</a><a href="https://github.com/JoaoVitorS2310/portfolio-sites-clinicas/tree/main/agendamento-barbearia">Código</a></div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>João Vitor Silva Martins</strong> · <a href="https://github.com/JoaoVitorS2310">github.com/JoaoVitorS2310</a></p>
+      <p>Demonstrações com dados, fotos e depoimentos ilustrativos. Substitua por conteúdo real autorizado antes de publicar comercialmente.</p>
+    </div>
+  </footer>
+</body>
+</html>

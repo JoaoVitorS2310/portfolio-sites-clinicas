@@ -1,0 +1,114 @@
+---
+import { site, waLink, imageProps } from "../utils";
+import Seal from "./Seal.astro";
+
+const { hero, stats, clinic, theme } = site;
+const card = stats.heroCard;
+const showCount = card.verified;
+const layers = [
+  { name: "shadow", src: "/images/hero/shadow.svg", alt: "" },
+  { name: "scaffold", src: "/images/hero/scaffold.svg", alt: "" },
+  { name: "tooth", src: "/images/hero/tooth.svg", alt: "Dente-monumento sendo restaurado por uma mini-equipe" },
+  { name: "worker-1", src: "/images/hero/worker-1.svg", alt: "" },
+  { name: "worker-2", src: "/images/hero/worker-2.svg", alt: "" },
+  { name: "worker-3", src: "/images/hero/worker-3.svg", alt: "" },
+  { name: "tools", src: "/images/hero/tools.svg", alt: "" },
+  { name: "particles", src: "/images/hero/particles.svg", alt: "" },
+];
+const particles = [
+  [22, 24, 7, 0.2, 6.2, "#E6F55A"], [68, 18, 5, 1.4, 5.4, "#6BA3DC"],
+  [81, 42, 6, 2.1, 7.1, "#E6F55A"], [16, 56, 5, 0.9, 6.6, "#6BA3DC"],
+  [59, 68, 8, 1.8, 5.8, "#E6F55A"], [35, 79, 5, 3.2, 6.9, "#FFFFFF"],
+  [91, 72, 6, 2.6, 5.2, "#6BA3DC"], [47, 12, 4, 4.1, 7.4, "#E6F55A"],
+  [74, 88, 5, 0.4, 6.4, "#6BA3DC"], [9, 38, 4, 3.7, 5.6, "#E6F55A"],
+];
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="grid-12 hero-grid" data-hero-root>
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow" data-hero="eyebrow">{hero.eyebrow}</p>
+
+        <h1 class="hero-title" id="hero-title">
+          {hero.lines.map((line, i) => (
+            <span class="line-mask">
+              <span class:list={["hero-line", { "hero-line--accent": i === hero.accentLine }]} data-hero-line>{line}</span>
+            </span>
+          ))}
+        </h1>
+
+        <p class="hero-sub" data-hero="sub">{hero.subtitle}</p>
+
+        <div class="hero-actions" data-hero="actions">
+          <a class="btn btn--cta btn--lg" href={waLink()} data-magnetic data-track="whatsapp_click" data-cursor>
+            {hero.cta}
+            <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+
+          <div class="social-proof">
+            <div class="avatars" aria-hidden="true">
+              {[1, 2, 3].map((n) => (
+                <img {...imageProps(`/images/avatars/avatar-${n}.svg`, "", 48, 48, { eager: true })} />
+              ))}
+            </div>
+            <span class="badge">{hero.badge}</span>
+          </div>
+        </div>
+      </div>
+
+      {theme === "bold" ? (
+        <div class="hero-scene" data-scene data-tooth-parallax>
+          <div class="scene-inner" data-scene-inner>
+            {layers.map((layer) => (
+              <div class:list={["scene-layer", `layer-${layer.name}`]} data-layer={layer.name}>
+                <img
+                  src={layer.src}
+                  alt={layer.alt}
+                  aria-hidden={layer.alt ? "false" : "true"}
+                  width="700"
+                  height="700"
+                  class={layer.name === "tooth" ? "tooth-img" : layer.name === "tools" ? "tools-img" : undefined}
+                  loading={layer.name === "tooth" ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchpriority={layer.name === "tooth" ? "high" : undefined}
+                />
+              </div>
+            ))}
+
+            <div class="layer-particles" data-layer="particles" aria-hidden="true">
+              {particles.map(([x, y, size, delay, dur, color]) => (
+                <span class="particle" style={`--x:${x}%;--y:${y}%;--size:${size}px;--delay:${delay}s;--dur:${dur}s;--particle-color:${color};--drift:${size}px`}></span>
+              ))}
+            </div>
+
+            <div class="stat-blob" data-blob>
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <path d="M100 8c30-2 46 18 62 38 17 21 32 46 27 72-5 25-29 49-55 62-25 13-55 15-77 1C35 166 17 137 14 108 11 79 24 48 45 29 61 15 78 9 100 8Z"/>
+              </svg>
+              <div class="stat-content">
+                <span class="stat-number" data-count={showCount ? card.value : undefined} data-suffix={showCount ? card.suffix : undefined}>
+                  {showCount ? `0${card.suffix}` : card.fallbackValue}
+                </span>
+                <span class="stat-label">{showCount ? card.label : card.fallbackLabel}</span>
+              </div>
+            </div>
+
+            <Seal text={hero.sealText} href={waLink()} label={`${clinic.name} — ${hero.cta}`} />
+          </div>
+
+          <div class="hero-fold-extra">
+            <img {...imageProps(hero.happyPerson, "Pessoa sorrindo — imagem ilustrativa", 300, 360, { cls: "happy-person", eager: true })} data-happy />
+          </div>
+        </div>
+      ) : (
+        <div class="hero-scene" data-scene>
+          <div class="hero-calm-media" data-calm-media>
+            <img {...imageProps("/images/hero/clinic-interior.svg", "Interior da clínica — imagem ilustrativa", 1200, 800, { eager: true })} />
+          </div>
+          <span class="hero-calm-caption">{hero.note}</span>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

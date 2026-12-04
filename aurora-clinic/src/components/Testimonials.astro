@@ -1,0 +1,36 @@
+---
+import { site } from "../utils";
+const { testimonials } = site;
+---
+
+<section class="section" id="depoimentos" aria-labelledby="ts-title">
+  <div class="wrap">
+    <div class="ts-head" data-reveal>
+      <div>
+        <span class="eyebrow">{testimonials.eyebrow}</span>
+        <h2 class="section-title" id="ts-title">{testimonials.title}</h2>
+      </div>
+      <div class="ts-controls">
+        <button class="ts-arrow" type="button" data-ts-prev aria-label="Depoimento anterior">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="ts-arrow" type="button" data-ts-next aria-label="Próximo depoimento">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ts-track" data-ts-track role="region" aria-label="Carrossel de depoimentos" tabindex="0">
+      {testimonials.items.map((item) => (
+        <blockquote class="ts-card">
+          <p class="ts-quote">“{item.quote}”</p>
+          <footer class="ts-person">
+            {item.name}
+            <span class="ts-detail">{item.detail}</span>
+          </footer>
+        </blockquote>
+      ))}
+    </div>
+    <p class="ts-note">{testimonials.note}</p>
+  </div>
+</section>

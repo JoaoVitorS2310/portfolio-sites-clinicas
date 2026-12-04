@@ -1,0 +1,28 @@
+[
+  {
+    "nome": "Vitta Estética",
+    "tipo": "estetica",
+    "telefone": "(62) 3333-4444",
+    "endereco": "Rua 5, 200",
+    "bairro": "Setor Bueno",
+    "cidade": "Goiânia",
+    "nota": "4,8",
+    "avaliacoes": 87,
+    "fotos": [
+      "D:\\OpenCode\\demo-sites\\assets\\odonto-slim.jpg",
+      "D:\\OpenCode\\demo-sites\\assets\\odonto-slim-2.jpg"
+    ],
+    "cor_principal": "#7B4B8A"
+  },
+  {
+    "nome": "Smile Care Odontologia",
+    "tipo": "odontologica",
+    "telefone": "(62) 99999-1234",
+    "endereco": "Av. Goiás, 500",
+    "bairro": "Centro",
+    "cidade": "Anápolis",
+    "nota": "4,7",
+    "avaliacoes": 56,
+    "foto": "D:\\OpenCode\\demo-sites\\assets\\odonto-slim.jpg"
+  }
+]

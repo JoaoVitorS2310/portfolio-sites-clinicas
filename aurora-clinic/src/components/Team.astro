@@ -1,0 +1,27 @@
+---
+import { site } from "../utils";
+const { team } = site;
+---
+
+<section class="section" id="equipe" aria-labelledby="team-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">{team.eyebrow}</span>
+      <h2 class="section-title" id="team-title">{team.title}</h2>
+    </div>
+
+    <div class="team-grid">
+      {team.items.map((person) => (
+        <article class="team-card" data-reveal>
+          <div class="team-photo" data-team-photo>
+            <img src={person.photo} alt={person.alt} width="400" height="500" loading="lazy" decoding="async" />
+          </div>
+          <h3 class="team-name">{person.name}</h3>
+          <p class="team-role">{person.role}</p>
+          <span class="team-cro">{person.cro}</span>
+        </article>
+      ))}
+    </div>
+    <p class="ba-note">{team.note}</p>
+  </div>
+</section>

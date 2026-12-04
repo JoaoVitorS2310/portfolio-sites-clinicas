@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Odontologia acolhedora no Setor Marista, em Goiânia. Agende uma avaliação com a Clínica Aurora.">
+<title>Clínica Aurora | Odontologia acolhedora em Goiânia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F1;--surface:#FFF;--ink:#12302E;--muted:#58706C;--green:#14675F;--green-d:#0C4742;--on-green:#fff;--mint:#DDEFE7;--coral:#F29E86;--line:#DCE6DF;--ease:cubic-bezier(.22,1,.36,1);--head:Manrope,system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1C1B;--surface:#0F2827;--ink:#E8F3EF;--muted:#9DB6B0;--green:#5CC4B3;--green-d:#8EDACD;--on-green:#06201D;--mint:#12312E;--line:#1F3F3B}}
+:root[data-theme="dark"]{--bg:#0A1C1B;--surface:#0F2827;--ink:#E8F3EF;--muted:#9DB6B0;--green:#5CC4B3;--green-d:#8EDACD;--on-green:#06201D;--mint:#12312E;--line:#1F3F3B}
+html{scroll-behavior:smooth;scroll-padding-top:calc(88px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--head);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.02;letter-spacing:-.035em;font-weight:700}
+em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em;color:var(--green)}
+a{color:inherit}button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:inline-flex;gap:10px;align-items:center}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border:0;border-radius:999px;background:var(--green);color:var(--on-green);font-weight:700;text-decoration:none;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .3s;box-shadow:0 10px 30px -10px var(--green)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px var(--green)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:#0B3B36;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease,visibility .8s}
+.intro.out{opacity:0;visibility:hidden}
+.scene{position:absolute;inset:0;display:grid;place-items:center;perspective:1400px;animation:zoom 1.5s cubic-bezier(.65,0,.25,1) 3.1s forwards}
+@keyframes zoom{to{transform:scale(9)}}
+.il{position:absolute;display:flex;gap:12px;align-items:center;color:#fff;font:800 clamp(1.5rem,4vw,2.5rem) var(--head);letter-spacing:-.04em;animation:il 2s var(--ease) .2s both}
+.il i{width:.9em;height:.9em;border-radius:36% 36% 36% 12%;background:#7FD6C6;display:block}
+@keyframes il{0%{opacity:0;transform:translateY(16px);filter:blur(10px)}35%,70%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:scale(1.05);filter:blur(8px)}}
+.door{width:min(250px,50vw);aspect-ratio:3/5;position:relative;border:9px solid #EFEBDD;border-bottom:0;border-radius:140px 140px 0 0;background:radial-gradient(ellipse at 50% 70%,#FFF8E6,#BEE8DC 70%);opacity:0;transform:translateY(30px) scale(.94);animation:dIn 1s var(--ease) 2s forwards;transform-style:preserve-3d;box-shadow:0 0 120px 10px #7FD6C633}
+@keyframes dIn{to{opacity:1;transform:none}}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#F6F2E6,#E8E3D2);border-radius:130px 0 0 0;transition:none;animation-duration:1.4s;animation-timing-function:cubic-bezier(.55,0,.2,1);animation-delay:2.9s;animation-fill-mode:forwards}
+.leaf::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:#14675F}
+.leaf.l{left:0;transform-origin:left;animation-name:oL}.leaf.l::after{right:12px}
+.leaf.r{right:0;transform-origin:right;border-radius:0 130px 0 0;animation-name:oR}.leaf.r::after{left:12px}
+@keyframes oL{to{transform:rotateY(-112deg)}}@keyframes oR{to{transform:rotateY(112deg)}}
+.skip{position:absolute;right:24px;top:calc(22px + env(safe-area-inset-top,0px));z-index:2;background:#ffffff1c;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:9px 18px;cursor:pointer;backdrop-filter:blur(8px)}
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:49}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;transition:background .4s,box-shadow .4s}
+header.s{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.bar{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:1.12rem;letter-spacing:-.04em}
+.brand i{width:36px;height:36px;border-radius:36% 36% 36% 12%;background:var(--green);display:block}
+nav{display:flex;align-items:center;gap:30px}
+nav a:not(.btn){text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:600;transition:color .3s}
+nav a:not(.btn):hover{color:var(--green)}
+nav .btn{padding:11px 20px;font-size:.92rem}
+.mt{display:none;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:34px 0 90px}
+.hero h1{font-size:clamp(2.8rem,6.6vw,5.5rem);margin:20px 0 24px}
+.lead{font-size:1.2rem;color:var(--muted);max-width:30em}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 36px 36px;background:linear-gradient(170deg,var(--mint),color-mix(in srgb,var(--mint) 40%,var(--bg)));display:grid;place-items:center;overflow:visible}
+.arch .in-arch{width:86%;border-radius:999px 999px 24px 24px;overflow:hidden;background:#F3D3C4;box-shadow:0 40px 70px -30px #0C47424d;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px) rotate(-.6deg)}}
+.chip{position:absolute;background:var(--surface);border-radius:18px;padding:12px 18px;font-size:.88rem;font-weight:600;box-shadow:0 20px 40px -18px #0C474255;display:flex;gap:10px;align-items:center;animation:fl 6s ease-in-out infinite}
+.chip b{width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.c1{left:-6%;bottom:16%}.c2{right:-4%;top:14%;animation-delay:-3s}
+/* ticker */
+.tk{overflow:hidden;background:var(--green);color:var(--on-green);padding:18px 0;white-space:nowrap}
+.tk div{display:inline-flex;gap:46px;padding-right:46px;animation:mq 30s linear infinite;font:italic 400 1.7rem var(--serif)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+.sh{max-width:640px;margin-bottom:56px}.sh h2{font-size:clamp(2rem,4.6vw,3.5rem);margin:14px 0 16px}
+/* antes e depois */
+.ba-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.ba-wrap h2{font-size:clamp(2rem,4.6vw,3.5rem);margin:14px 0 18px}
+.note{font-size:.85rem;color:var(--muted);margin-top:22px;max-width:28em}
+.ba{position:relative;aspect-ratio:2/1;border-radius:32px;overflow:hidden;background:#F3D3C4;touch-action:pan-y;cursor:ew-resize;user-select:none;box-shadow:0 40px 80px -40px #0C4742aa;--p:50%}
+.ba svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba .af{clip-path:inset(0 0 0 var(--p))}
+.ba .lab{position:absolute;top:16px;z-index:2;background:#0c2a2899;color:#fff;font-size:.78rem;font-weight:700;padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px);letter-spacing:.04em}
+.lab.a{left:16px}.lab.d{right:16px;background:#14675Fcc}
+.hd{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;z-index:3;box-shadow:0 0 18px #0004;outline:none}
+.hd span{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-size:1rem;font-weight:800;box-shadow:0 10px 30px #0005;transition:transform .4s var(--ease)}
+.ba:active .hd span,.hd:focus-visible span{transform:scale(1.14)}
+/* tratamentos */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.bc{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:30px;grid-column:span 2;display:flex;flex-direction:column;gap:10px;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.bc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px #0C474255}
+.bc small{font:italic 400 1.5rem var(--serif);color:var(--green)}
+.bc h3{font-size:1.35rem}.bc p{color:var(--muted);font-size:.97rem}
+.bc.big{grid-column:span 3;grid-row:span 2;background:var(--green);color:var(--on-green);border:0;justify-content:flex-end;min-height:360px}
+.bc.big small,.bc.big p{color:inherit;opacity:.85}.bc.big h3{font-size:2.3rem}
+.bc.big .btn{background:var(--on-green);color:var(--green);align-self:flex-start;margin-top:12px;box-shadow:none}
+.bc.m{grid-column:span 3}
+/* clínica */
+.about{background:var(--mint)}
+.ag{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.ag h2{font-size:clamp(2rem,4.4vw,3.3rem);margin:14px 0 18px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 34px}
+.pts span{background:var(--surface);padding:14px 18px;border-radius:16px;font-weight:600;font-size:.95rem}
+.orb{aspect-ratio:1;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:linear-gradient(140deg,var(--green),#7FD6C6);display:grid;place-items:center;color:#fff;font:italic 400 clamp(2.2rem,5vw,3.6rem)/1.05 var(--serif);text-align:center;padding:12%;animation:morph 14s ease-in-out infinite}
+@keyframes morph{50%{border-radius:54% 46% 42% 58%/46% 58% 42% 54%}}
+/* passos */
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:n;position:relative}
+.st::before{content:"";position:absolute;left:0;right:0;top:26px;height:2px;background:linear-gradient(90deg,var(--green) 0 var(--lp,0%),var(--line) var(--lp,0%))}
+.step{counter-increment:n;position:relative}
+.step::before{content:counter(n);display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--bg);border:2px solid var(--green);font-weight:800;color:var(--green);margin-bottom:22px;position:relative}
+.step h3{font-size:1.25rem;margin-bottom:8px}.step p{color:var(--muted);font-size:.96rem}
+/* relatos + faq */
+.qs{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.qs h2{font-size:clamp(2rem,4.2vw,3.1rem);margin-top:14px}
+.qb{position:relative;min-height:230px;background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:44px}
+.qb blockquote{position:absolute;inset:44px;margin:0;opacity:0;transform:translateY(16px);transition:all .9s var(--ease)}
+.qb blockquote.on{opacity:1;transform:none}
+.qb p{font:400 clamp(1.5rem,2.6vw,2.1rem)/1.25 var(--serif);letter-spacing:-.01em}
+.qb cite{display:block;margin-top:18px;font-size:.85rem;color:var(--muted);font-style:normal}
+.dots{display:flex;gap:8px;margin-top:20px}.dots button{width:10px;height:10px;border-radius:99px;border:0;background:var(--line);cursor:pointer;padding:0;transition:all .5s var(--ease)}.dots button.on{width:34px;background:var(--green)}
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{font-weight:700;font-size:1.15rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--green);transition:transform .5s var(--ease)}
+details[open] summary::after{transform:rotate(135deg)}
+details p{color:var(--muted);padding-top:12px;animation:op .7s var(--ease)}@keyframes op{from{opacity:0;transform:translateY(-6px)}}
+/* contato */
+.ct{background:var(--green);color:var(--on-green)}.ct .eyebrow,.ct em{color:inherit}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.cg h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin:14px 0 18px}
+.dt{margin-top:30px;display:grid;gap:16px;opacity:.92}.dt b{display:block}
+form{background:var(--surface);color:var(--ink);padding:34px;border-radius:32px;display:grid;gap:16px}
+label{font-weight:600;font-size:.92rem;display:grid;gap:7px}
+input,select{padding:15px 17px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)}
+form small{color:var(--muted);font-size:.8rem}
+form .btn{justify-content:center}
+footer{padding:34px 0;color:var(--muted);font-size:.9rem}
+.fi{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:40;box-shadow:0 14px 30px -8px #25D366aa;transition:transform .5s var(--ease)}
+.wa:hover{transform:scale(1.1) rotate(-6deg)}.wa svg{width:30px;fill:#fff}
+@media (max-width:860px){
+.hero,.ba-wrap,.ag,.qs,.cg{grid-template-columns:1fr;gap:40px}
+.hero{padding-top:10px}.arch{max-width:380px;margin:auto}
+.bc,.bc.m,.bc.big{grid-column:span 6}.bc.big{min-height:280px;grid-row:auto}
+.st{grid-template-columns:1fr 1fr}.st::before{display:none}
+section{padding:72px 0}.qb blockquote{inset:30px}.qb{padding:30px;min-height:260px}
+.mt{display:block}
+nav{position:fixed;inset:78px 0 auto;background:var(--bg);flex-direction:column;padding:26px;gap:20px;transform:translateY(-130%);transition:transform .7s var(--ease);box-shadow:0 30px 40px -30px #0005}
+nav.open{transform:none}
+.c1{left:2%}.c2{right:2%}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="lock">
+<div class="intro" id="intro" role="dialog" aria-label="Abertura da Clínica Aurora">
+<button class="skip" id="skip" type="button">Pular</button>
+<div class="scene"><div class="il" aria-hidden="true"><i></i>Aurora Odontologia</div>
+<div class="door" aria-hidden="true"><div class="leaf l"></div><div class="leaf r"></div></div></div>
+</div>
+
+<header id="hd"><div class="wrap bar">
+<a class="brand" href="#inicio"><i></i>Aurora Odontologia</a>
+<button class="mt" id="mt" aria-label="Abrir menu" aria-expanded="false">☰</button>
+<nav id="nav"><a href="#sorriso">Antes e depois</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">A clínica</a><a href="#consulta">Primeira consulta</a><a class="btn" href="#contato">Agendar avaliação</a></nav>
+</div></header>
+
+<main id="inicio">
+<div class="wrap hero">
+<div>
+<span class="eyebrow rv">Odontologia com acolhimento · Goiânia</span>
+<h1 class="rv" style="--d:1">Seu sorriso merece cuidado <em>sem pressa.</em></h1>
+<p class="lead rv" style="--d:2">Uma experiência leve, com cada etapa explicada com carinho. Você chega com dúvidas e sai mais perto de sorrir com confiança.</p>
+<div class="acts rv" style="--d:3"><a class="btn" href="#contato">Vamos conversar ↗</a><a class="btn ghost" href="#sorriso">Ver antes e depois</a></div>
+</div>
+<div class="arch rv" style="--d:2" data-px=".05">
+<div class="in-arch" id="heroSmile"></div>
+<div class="chip c1"><b></b>Primeira conversa sem compromisso</div>
+<div class="chip c2"><b></b>Setor Marista · Goiânia</div>
+</div>
+</div>
+<div class="tk" aria-hidden="true"><div><span>Seu sorriso no seu tempo</span><span>✦</span><span>Cuidado com carinho</span><span>✦</span><span>Odontologia sem pressa</span><span>✦</span><span>Seu sorriso no seu tempo</span><span>✦</span><span>Cuidado com carinho</span><span>✦</span><span>Odontologia sem pressa</span><span>✦</span></div></div>
+
+<section id="sorriso"><div class="wrap ba-wrap">
+<div><span class="eyebrow rv">Lentes de porcelana</span>
+<h2 class="rv" style="--d:1">Do sorriso que você esconde ao que você <em>mostra.</em></h2>
+<p class="lead rv" style="--d:2">Arraste o controle e veja a diferença: cor uniforme, formato harmônico e dentes alinhados, desenhados para o seu rosto.</p>
+<p class="note rv" style="--d:3">Imagem ilustrativa. Cada caso é único e os resultados dependem de avaliação profissional.</p></div>
+<div class="rv" style="--d:2"><div class="ba" id="ba">
+<div id="sb"></div><div class="af" id="sa"></div>
+<span class="lab a">Antes</span><span class="lab d">Depois · lentes de porcelana</span>
+<div class="hd" id="bh" role="slider" tabindex="0" aria-label="Comparar antes e depois" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><span>◂ ▸</span></div>
+</div></div>
+</div></section>
+
+<section id="tratamentos" style="padding-top:20px"><div class="wrap">
+<div class="sh"><span class="eyebrow rv">Cuidado completo</span><h2 class="rv" style="--d:1">Seu sorriso, em <em>boas mãos.</em></h2><p class="lead rv" style="--d:2">Da prevenção à estética, cada plano começa com uma conversa e uma avaliação cuidadosa.</p></div>
+<div class="bento">
+<article class="bc big rv"><small>01</small><h3>Lentes de porcelana</h3><p>Finas, naturais e planejadas para harmonizar cor, formato e proporção com o seu rosto.</p><a class="btn" href="#sorriso">Ver antes e depois</a></article>
+<article class="bc m rv" style="--d:1"><small>02</small><h3>Clareamento</h3><p>Em consultório ou em casa, com acompanhamento profissional e atenção à saúde dos dentes.</p></article>
+<article class="bc m rv" style="--d:2"><small>03</small><h3>Implantes</h3><p>Planejamento individual para voltar a mastigar e sorrir com segurança.</p></article>
+<article class="bc rv"><small>04</small><h3>Ortodontia</h3><p>Aparelhos e alinhadores, com acompanhamento a cada etapa.</p></article>
+<article class="bc rv" style="--d:1"><small>05</small><h3>Odontopediatria</h3><p>Um primeiro contato tranquilo e divertido para crianças e famílias.</p></article>
+<article class="bc rv" style="--d:2"><small>06</small><h3>Prevenção</h3><p>Limpeza, avaliação e orientação para manter a saúde bucal em dia.</p></article>
+</div></div></section>
+
+<section class="about" id="clinica"><div class="wrap ag">
+<div class="orb rv" data-px="-.04">Você é ouvido antes de qualquer tratamento.</div>
+<div><span class="eyebrow rv">Um jeito mais leve de cuidar</span>
+<h2 class="rv" style="--d:1">Sabemos que ir ao dentista pode dar <em>ansiedade.</em></h2>
+<p class="lead rv" style="--d:2">Por isso explicamos cada possibilidade, respeitamos seu tempo e combinamos os próximos passos com transparência.</p>
+<div class="pts rv" style="--d:3"><span>Conversa sem julgamento</span><span>Decisões no seu ritmo</span><span>Plano explicado com clareza</span><span>Ambiente acolhedor</span></div>
+<a class="btn rv" style="--d:4" href="#contato">Agendar avaliação ↗</a></div>
+</div></section>
+
+<section id="consulta"><div class="wrap">
+<div class="sh"><span class="eyebrow rv">Sem surpresas</span><h2 class="rv" style="--d:1">Como funciona a <em>primeira consulta</em></h2></div>
+<div class="st" id="st">
+<div class="step rv"><h3>Uma conversa</h3><p>Você conta o que busca e tira suas dúvidas.</p></div>
+<div class="step rv" style="--d:1"><h3>Avaliação cuidadosa</h3><p>Examinamos sua saúde bucal e explicamos o que observamos.</p></div>
+<div class="step rv" style="--d:2"><h3>Opções claras</h3><p>Apresentamos possibilidades, etapas e valores.</p></div>
+<div class="step rv" style="--d:3"><h3>Você decide</h3><p>O tratamento só começa quando você se sentir confortável.</p></div>
+</div></div></section>
+
+<section style="padding-top:0" id="relatos"><div class="wrap qs">
+<div><span class="eyebrow rv">Quem já veio por aqui</span><h2 class="rv" style="--d:1">Um cuidado que deixa <em>boas lembranças.</em></h2><div class="dots" id="dots"></div></div>
+<div class="qb rv" style="--d:2" id="qb" aria-live="polite">
+<blockquote class="on"><p>“Eu estava adiando há anos. Fui recebida com tanta calma que finalmente consegui cuidar do meu sorriso.”</p><cite>Relato ilustrativo · substitua por avaliação real autorizada</cite></blockquote>
+<blockquote><p>“Gostei de entender cada etapa antes de escolher como seguir.”</p><cite>Relato ilustrativo</cite></blockquote>
+<blockquote><p>“Um atendimento acolhedor, com atenção e sem pressa.”</p><cite>Relato ilustrativo</cite></blockquote>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sh"><span class="eyebrow rv">Pode perguntar</span><h2 class="rv" style="--d:1">Dúvidas <em>frequentes</em></h2></div>
+<div class="faq rv">
+<details><summary>Tenho medo de dentista. Vocês podem me ajudar?</summary><p>Sim. A consulta começa com uma conversa e cada etapa é explicada com calma. Você pode tirar dúvidas e combinar pausas quando precisar.</p></details>
+<details><summary>Preciso decidir o tratamento na primeira consulta?</summary><p>Não. A avaliação serve para entender suas necessidades e apresentar possibilidades. Você decide com tranquilidade depois de conhecer o plano.</p></details>
+<details><summary>Lentes de porcelana servem para qualquer pessoa?</summary><p>Depende de uma avaliação. A dentista analisa a saúde dos dentes e da gengiva e indica a melhor alternativa para cada caso.</p></details>
+<details><summary>Como faço para agendar?</summary><p>Preencha o formulário no final da página. Ele abrirá o WhatsApp com uma mensagem pronta para você confirmar.</p></details>
+</div></div></section>
+
+<section class="ct" id="contato"><div class="wrap cg">
+<div><span class="eyebrow">Estamos por aqui</span><h2>Vamos conversar sobre o seu <em>sorriso?</em></h2>
+<p class="lead" style="color:inherit;opacity:.9">Deixe seus dados e nossa equipe encontra um horário bom para você.</p>
+<div class="dt"><div><b>Endereço</b>Av. T-4, 1000, Setor Bueno, Goiânia – GO</div><div><b>Horários</b>Segunda a sexta, 8h às 19h · Sábado, 8h às 12h</div><div><b>Convênios</b>Odontoprev, Bradesco Dental, Unimed e particular</div></div></div>
+<form id="f"><label>Seu nome<input id="n" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
+<label>Telefone com DDD<input id="t" required inputmode="tel" autocomplete="tel" placeholder="(62) 90000-0000"></label>
+<label>Como podemos ajudar?<select id="s"><option>Avaliação geral</option><option>Lentes de porcelana</option><option>Clareamento</option><option>Implantes</option><option>Ortodontia</option><option>Consulta infantil</option><option>Dor ou urgência</option></select></label>
+<button class="btn" type="submit">Continuar pelo WhatsApp ↗</button><small>Ao enviar, o WhatsApp abre para você confirmar a mensagem.</small></form>
+</div></section>
+</main>
+<footer><div class="wrap fi"><span>© 2026 Clínica Aurora · Dra. Marina Aurora, CRO-GO 00000</span><span>Av. T-4, 1000 · Goiânia</span></div></footer>
+<a class="wa" href="https://wa.me/5562900000000" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.800 14.200c-.2.700-1.400 1.300-1.900 1.300-.5.100-1.100.1-1.800-.1a12 12 0 0 1-5.300-3.700c-1.200-1.600-1.800-3-1.800-4.100 0-1.100.6-1.700.8-1.900.2-.2.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2c.1.200 0 .4-.1.600l-.4.600c-.1.200-.3.300-.1.600.7 1.200 1.700 2.100 2.900 2.700.3.100.4.100.6-.1l.8-1c.2-.2.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.500Z"/></svg></a>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+/* sorriso gerado em SVG: 'b' = antes, 'a' = depois (lentes de porcelana) */
+function smile(st,id){var a=st==='a',D=[[33,64,86],[92,52,76],[143,50,72],[191,46,62],[235,42,54]],
+R=[[-7,4,-6,3,-2],[5,-6,3,-4,2]],H=[[-10,8,-6,0,4],[12,-6,8,-4,0]],Y=[[6,0,5,0,0],[0,9,0,4,0]],
+CL=['#E8D5A1','#DBC48A','#EBDDB4','#D6BC80','#E0CB97'],up='',lo='';
+function by(x){var t=(x-40)/520;return 150*t*t+580*t*(1-t)+150*(1-t)*(1-t)}
+for(var s=0;s<2;s++)for(var i=4;i>=0;i--){var d=D[i],dx=(s?1:-1)*(d[0]+(a?0:(i===0?3:0))),w=d[1]-(a?0:(i===0?2:0)),h=d[2]+(a?0:H[s][i]),x=300+dx,y=75+.00092*dx*dx+(a?0:Y[s][i]),r=a?0:R[s][i],
+p='M'+(x-w/2)+' '+y+'L'+(x-w/2)+' '+(y+h*.55)+'Q'+(x-w/2)+' '+(y+h)+' '+x+' '+(y+h)+'Q'+(x+w/2)+' '+(y+h)+' '+(x+w/2)+' '+(y+h*.55)+'L'+(x+w/2)+' '+y+'Z';
+up+='<path d="'+p+'" transform="rotate('+r+' '+x+' '+(y+h/2)+')" fill="'+(a?'url(#ga'+id+')':CL[i])+'" stroke="'+(a?'#C9D6DB':'#A98F55')+'" stroke-width="1.4"/>';
+if(a)up+='<path d="M'+(x-w/4)+' '+(y+h*.3)+'q'+(w*.12)+' '+(h*.25)+' 0 '+(h*.4)+'" stroke="#fff" stroke-width="'+(w*.1)+'" stroke-linecap="round" fill="none" opacity=".9"/>';
+else if(i===1&&s===1)up+='<path d="M'+(x+w/2-12)+' '+(y+h-14)+'l12 -2 l0 16z" fill="#4A1620"/>';
+else if(i===3)up+='<path d="M'+(x-w/2+6)+' '+(y+10)+'l'+(w-12)+' 0l0 '+(h*.4)+'q-'+((w-12)/2)+' 10 -'+(w-12)+' 0Z" fill="#B58F4A" opacity=".38"/>';}
+for(var k=-4;k<=4;k++){var lx=300+k*40,ly=by(lx)-46,lr=a?0:(k*3%7-2);
+lo+='<rect x="'+(lx-19)+'" y="'+ly+'" width="38" height="58" rx="14" transform="rotate('+lr+' '+lx+' '+(ly+29)+')" fill="'+(a?'#F4F7F8':'#DCC890')+'" stroke="'+(a?'#C9D6DB':'#A98F55')+'" stroke-width="1.2"/>'}
+return '<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ga'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF0F2"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#F2F5F7"/></linearGradient><clipPath id="m'+id+'"><path d="M40 150Q300 20 560 150Q300 290 40 150Z"/></clipPath></defs>'
++'<path d="M14 150Q300 -14 586 150Q300 322 14 150Z" fill="#C9606C"/><path d="M40 150Q300 20 560 150Q300 290 40 150Z" fill="#4A1620"/>'
++'<g clip-path="url(#m'+id+')">'+lo+up+'<path d="M30 150Q300 12 570 150Q300 54 30 150Z" fill="#E48D98"/><path d="M40 150Q300 20 560 150Q300 290 40 150Z" fill="none" stroke="#4A162055" stroke-width="10"/></g></svg>'}
+document.getElementById('heroSmile').innerHTML=smile('a','h');
+document.getElementById('sb').innerHTML=smile('b','b');document.getElementById('sa').innerHTML=smile('a','a');
+
+/* abertura com porta */
+var intro=document.getElementById('intro'),done=false,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function start(){document.body.classList.remove('lock');io();}
+function finish(){if(done)return;done=true;intro.classList.add('out');start();setTimeout(function(){intro.remove()},900)}
+document.getElementById('skip').onclick=finish;
+if(rm){finish()}else{setTimeout(finish,4500)}
+
+/* revelar ao rolar */
+function io(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){o.observe(el)})}
+
+/* paralaxe suave + header + linha dos passos */
+var px=[].slice.call(document.querySelectorAll('[data-px]')),hd=document.getElementById('hd'),st=document.getElementById('st'),ti=0;
+function tick(){ti=0;var y=scrollY;hd.classList.toggle('s',y>20);
+if(!rm)px.forEach(function(el){var r=el.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)*parseFloat(el.dataset.px);el.style.translate='0 '+c.toFixed(1)+'px'});
+var r2=st.getBoundingClientRect();st.style.setProperty('--lp',Math.max(0,Math.min(100,(innerHeight*.8-r2.top)/(r2.height+120)*130))+'%')}
+addEventListener('scroll',function(){if(!ti)ti=requestAnimationFrame(tick)},{passive:true});tick();
+
+/* antes e depois */
+var ba=document.getElementById('ba'),bh=document.getElementById('bh'),cur=50,anim=0,seen=false;
+function set(v){cur=Math.max(5,Math.min(95,v));ba.style.setProperty('--p',cur+'%');bh.setAttribute('aria-valuenow',Math.round(cur))}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function demo(){var seq=[50,86,14,50],i=0,from=cur,t0=0,dur=1100;cancelAnimationFrame(anim);
+function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);set(from+(seq[i+1]-from)*ease(k));if(k<1)anim=requestAnimationFrame(f);else if(++i<seq.length-1){from=cur;t0=0;anim=requestAnimationFrame(f)}}
+anim=requestAnimationFrame(f)}
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!seen){seen=true;if(!rm)setTimeout(demo,700);o.disconnect()}},{threshold:.6}).observe(ba);
+function pos(e){var r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+var drag=false;
+ba.addEventListener('pointerdown',function(e){cancelAnimationFrame(anim);drag=true;ba.setPointerCapture(e.pointerId);pos(e)});
+ba.addEventListener('pointermove',function(e){if(drag)pos(e)});
+ba.addEventListener('pointerup',function(){drag=false});ba.addEventListener('pointercancel',function(){drag=false});
+bh.addEventListener('keydown',function(e){var m={ArrowLeft:-4,ArrowRight:4,Home:-100,End:100}[e.key];if(m){e.preventDefault();cancelAnimationFrame(anim);set(cur+m)}});
+
+/* relatos */
+var qs=[].slice.call(document.querySelectorAll('#qb blockquote')),dots=document.getElementById('dots'),qi=0,qt;
+qs.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Relato '+(i+1));b.onclick=function(){go(i);auto()};dots.appendChild(b)});
+function go(i){qi=i;qs.forEach(function(q,k){q.classList.toggle('on',k===i)});[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+function auto(){clearInterval(qt);qt=setInterval(function(){go((qi+1)%qs.length)},6500)}
+go(0);auto();
+
+/* menu e formulário */
+var mt=document.getElementById('mt'),nav=document.getElementById('nav');
+mt.onclick=function(){var o=nav.classList.toggle('open');mt.setAttribute('aria-expanded',o);mt.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};
+nav.querySelectorAll('a').forEach(function(a){a.onclick=function(){nav.classList.remove('open');mt.setAttribute('aria-expanded','false')}});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var m='Olá! Meu nome é '+document.getElementById('n').value.trim()+' ('+document.getElementById('t').value.trim()+'). Gostaria de conversar sobre: '+document.getElementById('s').value+'.';window.open('https://wa.me/5562900000000?text='+encodeURIComponent(m),'_blank','noopener,noreferrer')});
+})();
+</script>
+</body>
+</html>

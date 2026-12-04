@@ -1,0 +1,49 @@
+---
+import { site } from "../utils";
+const { location, clinic } = site;
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinic.mapsQuery)}`;
+---
+
+<section class="location" id="localizacao" aria-labelledby="loc-title">
+  <div class="wrap">
+    <div class="loc-grid">
+      <div data-reveal>
+        <span class="eyebrow">{location.eyebrow}</span>
+        <h2 class="section-title" id="loc-title">{location.title}</h2>
+        <p class="loc-address">{location.address}</p>
+
+        <a class="btn" href={maps} target="_blank" rel="noopener" data-track="map_open" data-cursor>
+          {location.howToGetThere}
+          <svg class="btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M7 4h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <div class="loc-hours">
+          <strong class="loc-status" data-open-status aria-live="polite">{location.closedLabel}</strong>
+          <p class="ba-note" data-open-detail></p>
+          <h3 class="sr-only">{location.hoursTitle}</h3>
+          {clinic.hours.map((row) => (
+            <div class="loc-hour-row"><span>{row.day}</span><span>{row.open} — {row.close}</span></div>
+          ))}
+        </div>
+      </div>
+
+      <div class="map" data-reveal-left>
+        <svg viewBox="0 0 600 480" role="img" aria-label={location.mapPinLabel} preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="480" fill="var(--surface)"/>
+          <path d="M-20 120H620 M-20 260H620 M-20 390H620 M110 -20V500 M300 -20V500 M470 -20V500" stroke="var(--card)" stroke-width="26"/>
+          <path d="M-20 120H620 M-20 260H620 M-20 390H620 M110 -20V500 M300 -20V500 M470 -20V500" stroke="var(--line)" stroke-width="2"/>
+          <path d="M-30 470L200 300 360 350 640 180" stroke="var(--blue)" stroke-width="14" fill="none" opacity=".45"/>
+          <rect x="120" y="140" width="150" height="94" rx="10" fill="var(--blue)" opacity=".16"/>
+          <rect x="330" y="280" width="110" height="80" rx="10" fill="var(--lime)" opacity=".35"/>
+          <circle cx="520" cy="90" r="46" fill="var(--blue)" opacity=".15"/>
+          <text x="28" y="52" font-size="18" font-family="sans-serif" font-weight="700" fill="var(--muted)" opacity=".65">{clinic.city}</text>
+        </svg>
+        <span class="map-pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="hours-data" set:html={JSON.stringify({ hours: clinic.hours, timezone: clinic.timezone, labels: location })}></script>
+</section>

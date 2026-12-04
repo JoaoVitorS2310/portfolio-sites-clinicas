@@ -1,0 +1,176 @@
+{
+  "_instrucoes": "Edite apenas este arquivo, tokens.css e public/images para criar uma nova clinica. Campos com verified:false NAO aparecem como numero/afirmacao no site ate serem preenchidos com dado real.",
+  "theme": "bold",
+  "tokens": {
+    "bold": {},
+    "calm": {}
+  },
+  "demo": {
+    "active": true,
+    "banner": "Demonstração — fotos, números e depoimentos ilustrativos. Substitua por dados reais antes de publicar."
+  },
+  "nav": [
+    { "label": "Tratamentos", "href": "#tratamentos" },
+    { "label": "Primeira consulta", "href": "#primeira-consulta" },
+    { "label": "Equipe", "href": "#equipe" },
+    { "label": "Localização", "href": "#localizacao" }
+  ],
+  "headerCta": "Agendar",
+  "clinic": {
+    "name": "Clínica Aurora",
+    "shortName": "Aurora",
+    "city": "Goiânia",
+    "uf": "GO",
+    "phone": "(62) 99999-0000",
+    "whatsapp": "62999990000",
+    "whatsappMessage": "Olá! Vim pelo site da Clínica Aurora e gostaria de agendar uma consulta.",
+    "cro": "CRO-GO 00000",
+    "responsible": "Dra. Nome do responsável técnico",
+    "cnpj": "00.000.000/0001-00",
+    "address": "Av. Exemplo, 1000 — Setor Bueno",
+    "addressComplement": "Goiânia - GO, 74210-000",
+    "mapsQuery": "Av. Exemplo, 1000, Setor Bueno, Goiânia - GO",
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/",
+    "email": "contato@clinicaaurora.com.br",
+    "hours": [
+      { "day": "Segunda a sexta", "open": "08:00", "close": "18:00" },
+      { "day": "Sábado", "open": "08:00", "close": "12:00" }
+    ],
+    "timezone": "America/Sao_Paulo"
+  },
+  "seo": {
+    "title": "Clínica Aurora | Odontologia em Goiânia",
+    "description": "Odontologia em Goiânia com acolhimento de verdade. Agende sua consulta pelo WhatsApp.",
+    "ogImage": "/images/hero/og.svg"
+  },
+  "stats": {
+    "years": { "value": 12, "unit": "anos", "label": "de cuidado", "verified": false },
+    "patients": { "value": 2000, "unit": "+", "label": "pacientes atendidos", "verified": false },
+    "rating": { "value": "4,9", "unit": "★", "label": "no Google", "verified": false },
+    "reviews": { "value": 312, "unit": "", "label": "avaliações", "verified": false },
+    "heroCard": {
+      "value": 98,
+      "suffix": "%",
+      "label": "dos pacientes voltam",
+      "verified": false,
+      "fallbackValue": "1",
+      "fallbackSuffix": "min",
+      "fallbackLabel": "para agendar pelo WhatsApp"
+    }
+  },
+  "hero": {
+    "eyebrow": "Odontologia em Goiânia",
+    "lines": ["Seu sorriso", "em boas", "mãos."],
+    "accentLine": 1,
+    "subtitle": "Atendimento calmo, plano claro e sem surpresa. Fale com a gente e agende pelo WhatsApp.",
+    "badge": "Pacientes bem cuidados",
+    "sealText": "AGENDE SUA CONSULTA · AGENDE SUA CONSULTA · ",
+    "cta": "Agendar pelo WhatsApp",
+    "happyPerson": "/images/hero/happy-person.svg",
+    "note": "Imagem ilustrativa"
+  },
+  "trust": {
+    "items": [
+      { "text": "Atendimento acolhedor", "verified": true },
+      { "text": "Plano de tratamento claro", "verified": true },
+      { "text": "Agenda pelo WhatsApp", "verified": true },
+      { "text": "Goiânia - GO", "verified": true },
+      { "text": "12 anos de clínica", "verified": false },
+      { "text": "+2 mil pacientes", "verified": false },
+      { "text": "4,9 no Google", "verified": false }
+    ]
+  },
+  "treatments": {
+    "eyebrow": "O que fazemos",
+    "title": "Tratamentos",
+    "description": "Cada caso é um caso. Escolha o que você procura e a gente conversa pelo WhatsApp.",
+    "items": [
+      { "number": "01", "name": "Implante dentário", "text": "Para devolver a função e a confiança de sorrir sem pensar duas vezes.", "object": "/images/treatments/implante.svg", "alt": "Ilustração de um implante dentário" },
+      { "number": "02", "name": "Lentes de contato", "text": "Formato e cor ajustados ao seu rosto, com resultado discreto.", "object": "/images/treatments/lentes.svg", "alt": "Ilustração de lentes dentárias" },
+      { "number": "03", "name": "Clareamento", "text": "Um tom mais claro, feito com acompanhamento e sem exageros.", "object": "/images/treatments/clareamento.svg", "alt": "Ilustração de dente clareado" },
+      { "number": "04", "name": "Ortodontia", "text": "Alinhamento com acompanhamento de perto, do começo ao fim.", "object": "/images/treatments/ortodontia.svg", "alt": "Ilustração de arco dental com alinhador" },
+      { "number": "05", "name": "Limpeza", "text": "A manutenção simples que evita surpresas e mantém a boca saudável.", "object": "/images/treatments/limpeza.svg", "alt": "Ilustração de ferramenta de limpeza" },
+      { "number": "06", "name": "Urgência", "text": "Dor ou emergência? A gente te orienta e encontra um horário.", "object": "/images/treatments/urgencia.svg", "alt": "Ilustração de atendimento de urgência" }
+    ]
+  },
+  "beforeAfter": {
+    "eyebrow": "Antes e depois",
+    "title": "O que muda no dia a dia",
+    "before": "/images/before-after/before.svg",
+    "after": "/images/before-after/after.svg",
+    "beforeAlt": "Ilustração representando o sorriso antes do tratamento",
+    "afterAlt": "Ilustração representando o sorriso depois do tratamento",
+    "disclaimer": "Imagens ilustrativas. Resultados reais só com autorização escrita da paciente e dentro das regras do CFO.",
+    "handleLabel": "Arraste para comparar antes e depois"
+  },
+  "firstVisit": {
+    "eyebrow": "Primeira consulta",
+    "title": "Você não precisa ter medo de chegar",
+    "description": "Quatro passos simples. O primeiro é só conversar.",
+    "steps": [
+      { "number": "01", "title": "Acolhimento", "text": "Você chega, é recebido pelo nome e conta o que te trouxe até aqui. Sem pressa." },
+      { "number": "02", "title": "Avaliação", "text": "Olhamos a boca com calma, com imagens e exames quando precisar. Você entende o que vê." },
+      { "number": "03", "title": "Plano", "text": "Você recebe um plano por escrito, com etapas, tempo e custos. Sem surpresa na cadeira." },
+      { "number": "04", "title": "Início", "text": "Quando você decidir, começamos. No seu ritmo, com acompanhamento de verdade." }
+    ]
+  },
+  "team": {
+    "eyebrow": "Quem cuida de você",
+    "title": "Pessoas, não só profissionais",
+    "items": [
+      { "name": "Dra. Ana name", "role": "Dentista — responsável técnica", "cro": "CRO-GO 00000", "photo": "/images/team/team-1.svg", "alt": "Retrato ilustrativo da responsável técnica" },
+      { "name": "Dr. Lucas name", "role": "Implantodontia", "cro": "CRO-GO 00000", "photo": "/images/team/team-2.svg", "alt": "Retrato ilustrativo do dentista" },
+      { "name": "Dra. Marina name", "role": "Odontopediatria", "cro": "CRO-GO 00000", "photo": "/images/team/team-3.svg", "alt": "Retrato ilustrativo da dentista" }
+    ],
+    "note": "Fotos ilustrativas. Substitua por fotos reais com autorização de uso de imagem."
+  },
+  "testimonials": {
+    "eyebrow": "Quem já passou por aqui",
+    "title": "Palavras de quem voltou",
+    "items": [
+      { "quote": "Cheguei com medo e sai com um plano na mão. Ninguém me apressou, isso fez toda a diferença.", "name": "Paciente A", "detail": "Depoimento ilustrativo" },
+      { "quote": "Agendei pelo WhatsApp à noite e no dia seguinte já tinha horário. Simples assim.", "name": "Paciente B", "detail": "Depoimento ilustrativo" },
+      { "quote": "O plano veio escrito, com cada etapa e cada custo. Soube exatamente o que ia acontecer.", "name": "Paciente C", "detail": "Depoimento ilustrativo" }
+    ],
+    "note": "Depoimentos ilustrativos. Substitua por relatos reais com autorização escrita (LGPD)."
+  },
+  "location": {
+    "eyebrow": "Onde estamos",
+    "title": "Perto de você, em Goiânia",
+    "address": "Av. Exemplo, 1000 — Setor Bueno, Goiânia - GO",
+    "howToGetThere": "Como chegar",
+    "mapPinLabel": "Localização da clínica",
+    "hoursTitle": "Horários",
+    "openLabel": "Aberto agora",
+    "closedLabel": "Fechado agora",
+    "opensAtLabel": "Abre às",
+    "closesAtLabel": "Fecha às",
+    "todayLabel": "Hoje"
+  },
+  "finalCta": {
+    "eyebrow": "O próximo passo",
+    "title": "Vamos cuidar disso juntos?",
+    "text": "Uma mensagem e a gente já te ajuda a escolher o melhor horário.",
+    "button": "Agendar pelo WhatsApp",
+    "sealText": "AGENDE SUA CONSULTA · AGENDE SUA CONSULTA · "
+  },
+  "footer": {
+    "legal": "Clínica Aurora — demonstração",
+    "responsible": "Responsável técnico: Dra. Nome — CRO-GO 00000",
+    "cnpj": "CNPJ 00.000.000/0001-00",
+    "rights": "Todos os direitos reservados",
+    "socialLabel": "Redes sociais"
+  },
+  "analytics": {
+    "whatsappClick": "whatsapp_click",
+    "treatmentsView": "treatments_view",
+    "mapOpen": "map_open"
+  },
+  "form": {
+    "active": true,
+    "title": "Prefere deixar seus dados?",
+    "fields": ["nome", "telefone", "tratamento"],
+    "button": "Enviar pelo WhatsApp"
+  }
+}

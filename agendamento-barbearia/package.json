@@ -1,0 +1,14 @@
+{
+  "name": "agendamento-barbearia",
+  "version": "1.0.0",
+  "description": "Agendamento online para barbearia",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1"
+  }
+}

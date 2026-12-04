@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 700">
+    <defs>
+      <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset="0.45" stop-color="#F4FAFD"/>
+        <stop offset="1" stop-color="#C9DEEC"/>
+      </linearGradient>
+      <linearGradient id="enamelSide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCEBF6"/>
+        <stop offset="1" stop-color="#AFCBDC"/>
+      </linearGradient>
+      <linearGradient id="limeGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F4FF9B"/>
+        <stop offset="1" stop-color="#C9DB42"/>
+      </linearGradient>
+      <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8FBBE7"/>
+        <stop offset="1" stop-color="#2F6DB8"/>
+      </linearGradient>
+      <radialGradient id="floorShadow">
+        <stop offset="0" stop-color="#14201F" stop-opacity="0.28"/>
+        <stop offset="1" stop-color="#14201F" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="toothClip"><path d="M350 150 C300 130 250 150 235 195 C222 235 245 270 258 300 C272 335 276 380 285 425 C292 460 312 485 326 478 C340 472 344 440 350 410 C356 440 360 472 374 478 C388 485 408 460 415 425 C424 380 428 335 442 300 C455 270 478 235 465 195 C450 150 400 130 350 150 Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#toothClip)">
+      <path d="M350 150 C300 130 250 150 235 195 C222 235 245 270 258 300 C272 335 276 380 285 425 C292 460 312 485 326 478 C340 472 344 440 350 410 C356 440 360 472 374 478 C388 485 408 460 415 425 C424 380 428 335 442 300 C455 270 478 235 465 195 C450 150 400 130 350 150 Z" fill="url(#enamel)"/>
+      <path d="M350 150 C400 130 450 150 465 195 C478 235 455 270 442 300 C428 335 424 380 415 425 C408 460 388 485 374 478 C360 472 356 440 350 410 Z" fill="url(#enamelSide)" opacity=".62"/>
+      <path d="M235 195 C250 150 300 130 350 150 C320 165 290 180 268 220 C252 248 252 282 262 318 C240 280 222 230 235 195 Z" fill="#FFFFFF" opacity=".72"/>
+      <path d="M350 150 C330 180 330 220 342 252" stroke="#B7D2E4" stroke-width="3" fill="none" opacity=".55"/>
+      <path d="M258 300 C285 316 310 316 330 300 M370 300 C390 316 415 316 442 300" stroke="#B7D2E4" stroke-width="3" fill="none" opacity=".5"/>
+      <path d="M292 420 C300 440 310 458 322 466 M408 420 C400 440 390 458 378 466" stroke="#9FBFD4" stroke-width="2" fill="none" opacity=".5"/>
+      <path d="M390 172 C418 164 446 178 454 204 C460 226 448 246 430 250 C408 254 392 238 388 218 Z" fill="url(#limeGrad)"/>
+      <path d="M398 182 C416 176 436 186 442 202" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path d="M428 226l8-12 M438 216l6-8" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="300" cy="218" rx="18" ry="9" transform="rotate(-24 300 218)" fill="#FFFFFF" opacity=".7"/>
+    </g>
+    <path d="M350 150 C300 130 250 150 235 195 C222 235 245 270 258 300 C272 335 276 380 285 425 C292 460 312 485 326 478 C340 472 344 440 350 410 C356 440 360 472 374 478 C388 485 408 460 415 425 C424 380 428 335 442 300 C455 270 478 235 465 195 C450 150 400 130 350 150 Z" fill="none" stroke="#9BBCD2" stroke-width="2" opacity=".55"/>
+    <path d="M300 168 C280 178 264 194 258 214" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/>
+    </svg>

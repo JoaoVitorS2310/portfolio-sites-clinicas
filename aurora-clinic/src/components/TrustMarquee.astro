@@ -1,0 +1,17 @@
+---
+import { site } from "../utils";
+const items = site.trust.items.filter((item) => item.verified);
+---
+
+<section class="trust" aria-label="Sinais de confiança">
+  <div class="trust-band">
+    <div class="trust-track" data-marquee>
+      <span class="trust-band__label">{site.clinic.name}</span>
+      {items.map((item) => <span class="trust-item">{item.text}</span>)}
+    </div>
+    <div class="trust-track" data-marquee aria-hidden="true">
+      <span class="trust-band__label">{site.clinic.name}</span>
+      {items.map((item) => <span class="trust-item">{item.text}</span>)}
+    </div>
+  </div>
+</section>
