@@ -1,0 +1,31 @@
+SISTEMA DE GESTAO DE CENTRO DE EXAMES MEDICOS  (Java + Swing + JDBC + MySQL)
+Aluno: Joao Vitor Silva Martins
+
+ESTRUTURA
+  PROJETO/CentroExames   -> projeto Eclipse (codigo-fonte em src/, bibliotecas em lib/)
+  BANCO_DADOS/centro_exames.sql -> script do banco com tabelas e dados de teste
+
+PASSO A PASSO
+1) Banco de dados (MySQL):
+   - Abra o script BANCO_DADOS/centro_exames.sql no HeidiSQL / MySQL Workbench e execute-o
+     (ou: mysql -u root -p < centro_exames.sql).
+   - Banco: centro_exames | Usuario do banco: centro_user | Senha: centro123 | Porta: 3306
+   - Se quiser usar outro usuario/senha, altere as constantes em
+     src/persistencia/DatabaseConnector.java
+
+2) Eclipse:
+   - File > Import > General > Existing Projects into Workspace > selecione PROJETO/CentroExames
+   - Coloque o driver JDBC na pasta lib (veja lib/LEIA-ME.txt)
+   - Execute: src/principal/SistemaMedico.java  (Run As > Java Application)
+
+3) Login de teste do sistema:   usuario: admin    senha: admin123
+   (outros: maria / maria123  |  inativo / inativo1 -> usuario inativo, nao entra)
+
+PACOTES (sistema em camadas)
+  principal    -> SistemaMedico (main)
+  visao        -> telas Swing (TelaLogin, TelaMenuPrincipal, TelaGerenciarEspecialidades,
+                  TelaGerenciarMedicos, TelaGerenciarUsuarios, TelaListagemMedicos)
+  modelo       -> Usuario, Especialidade, Medico
+  persistencia -> DatabaseConnector + Repositorio* (JDBC)
+  util         -> ValidationUtils (validacoes), Idioma (i18n), Ui (apoio a interface)
+  recursos     -> mensagens_pt_BR.properties / mensagens_en.properties (internacionalizacao)

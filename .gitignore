@@ -6,3 +6,5 @@ dist/.astro/
 .env.*
 .DS_Store
 Thumbs.db
+bin/
+*.class

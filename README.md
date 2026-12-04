@@ -1,6 +1,6 @@
-# Portfólio de sites — João Vitor Silva Martins
+# Portfólio de projetos — João Vitor Silva Martins
 
-Projetos de front-end para clínicas e negócios locais: páginas responsivas, acessíveis e prontas para publicação estática.
+Sites para clínicas e negócios locais, automação de demonstrações e um sistema desktop de gestão médica: páginas responsivas, acessíveis e prontas para publicação estática.
 
 **Demonstrações online:** https://joaovitors2310.github.io/portfolio-sites-clinicas/
 
@@ -9,6 +9,7 @@ Projetos de front-end para clínicas e negócios locais: páginas responsivas, a
 | Projeto | Descrição | Stack | Demo | Código |
 | --- | --- | --- | --- | --- |
 | Naves Clinic | Site de clínica médica com formulário de agendamento validado e envio via WhatsApp/e-mail | HTML, CSS, JS | [Abrir](naves-clinic/index.html) | [Pasta](naves-clinic/) |
+| Sistema de Centro de Exames | Sistema desktop com login, CRUDs, validações e internacionalização sobre MySQL | Java, Swing, JDBC, MySQL | — | [Pasta](sistema-centro-exames/) |
 | Clínica Aurora (Astro) | Template premium de site odontológico com dois temas, animações e build estático | Astro, CSS, GSAP, Lenis | [Abrir](aurora-clinic/dist/index.html) | [Pasta](aurora-clinic/) |
 | Aurora Odontologia | Landing page de campanha em arquivo único, com comparador antes/depois | HTML, CSS, JS | [Abrir](aurora-odontologia/index.html) | [Pasta](aurora-odontologia/) |
 | Gerador de sites de demo | Automação em Python que gera sites personalizados para clínicas a partir de JSON | Python (stdlib) | [Exemplo](gerador-sites-demo/odonto-slim/index.html) | [Pasta](gerador-sites-demo/) |
@@ -23,6 +24,7 @@ Projetos de front-end para clínicas e negócios locais: páginas responsivas, a
 - **Performance**: sites estáticos, SVGs vetoriais, fontes locais e assets com `srcset` quando aplicável.
 - **Privacidade**: nenhum dado de saúde é enviado por formulário; conteúdo ilustrativo está sinalizado e não há números, CROs ou depoimentos inventados.
 - **Automação**: geração em lote de demonstrações personalizadas a partir de um único JSON.
+- **Back-end e banco**: sistema Java em camadas com JDBC, consultas parametrizadas, hash SHA-256 de senhas, validação de CPF/CRM e i18n.
 
 ## Rodando localmente
 
@@ -43,6 +45,7 @@ As demos também funcionam diretamente pelo link do GitHub Pages acima, sem inst
 ```
 index.html                  página inicial do portfólio (GitHub Pages)
 naves-clinic/               site de clínica médica
+sistema-centro-exames/      sistema Java Swing + JDBC/MySQL e script SQL
 aurora-clinic/              template Astro + dist/ pronto para publicar
 aurora-odontologia/         landing page em arquivo único
 gerador-sites-demo/         script Python + exemplos + demo gerada

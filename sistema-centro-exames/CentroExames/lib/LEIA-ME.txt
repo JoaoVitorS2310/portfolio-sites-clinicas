@@ -1,0 +1,9 @@
+DRIVER JDBC DO MYSQL (obrigatorio)
+
+1. Baixe o "MySQL Connector/J" (Platform Independent, arquivo ZIP) em:
+   https://dev.mysql.com/downloads/connector/j/
+   (ou o .jar direto em https://mvnrepository.com/artifact/com.mysql/mysql-connector-j)
+2. Copie o arquivo .jar (ex.: mysql-connector-j-8.4.0.jar) para ESTA pasta (lib).
+3. Renomeie para:  mysql-connector-j.jar   (e o nome que esta no .classpath)
+   Se preferir manter outro nome: botao direito no projeto > Build Path >
+   Configure Build Path > Libraries > remova a entrada com erro e use "Add JARs...".
