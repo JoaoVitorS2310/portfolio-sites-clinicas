@@ -1542,19 +1542,7 @@ section {
   will-change: transform;
 }
 
-/* Estado inicial apenas com JS: sem JS tudo aparece normalmente */
-.js [data-hero-line] {
-  transform: translate3d(0, 110%, 0);
-}
-.js [data-hero="eyebrow"],
-.js [data-hero="sub"],
-.js [data-hero="actions"],
-.js [data-layer],
-.js [data-blob],
-.js [data-happy],
-.js [data-seal] {
-  opacity: 0;
-}
+/* Estado inicial aplicado pelo GSAP: sem JS/sem GSAP tudo aparece normalmente */
 .js .seal-ring {
   animation: none;
 }

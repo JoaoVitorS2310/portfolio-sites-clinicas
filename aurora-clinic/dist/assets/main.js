@@ -289,7 +289,7 @@ async function initMotion() {
   gsap.timeline({ defaults: { ease } })
     .fromTo("[data-hero-root]", { scale: 0.96 }, { scale: 1, duration: 1.1 }, 0)
     .fromTo('[data-hero="eyebrow"]', { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, 0.08)
-    .fromTo("[data-hero-line]", { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.09 }, 0.12)
+    .fromTo("[data-hero-line]", { yPercent: 110, y: 0 }, { yPercent: 0, y: 0, duration: 0.9, stagger: 0.09 }, 0.12)
     .fromTo('[data-hero="sub"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.42)
     .fromTo('[data-hero="actions"]', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, 0.52)
     .fromTo('[data-layer="tooth"]', { y: 90, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 1.05, ease: "back.out(1.4)" }, 0.24)
